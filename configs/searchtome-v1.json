@@ -1,0 +1,270 @@
+{
+  "id": "searchtome-v1",
+  "status": "FROZEN 2026-11-16: committed before any test scoring; development results are in docs/searchtome-v1-phase2-addendum.md",
+  "source": {
+    "dataset": "meghanadh/SearchTome",
+    "revision": "48d3b3545950b3857dc3657fb22e4b79b8ed8df5",
+    "url": "https://huggingface.co/datasets/meghanadh/SearchTome",
+    "license": "CC-BY-SA-4.0",
+    "local_path": "data/sources/searchtome-48d3b35",
+    "sha256": {
+      "education/corpus.jsonl": "33c1701fc870b7978d7b3a8b754b9cf0ee62432e98e10bcec6219a2d2767969b",
+      "education/dev.jsonl": "7e66e32c7ec7460ec60eca42ee95234b359318221eb9b335fab8805c9ff95a0b",
+      "education/test.jsonl": "88773cf2bae4d81f4f2e8092eb57a476ae274b2930c5f3ff570d8ea022974dc7",
+      "education/train.jsonl": "70ab6df54c6cc959299348f0b6c4954315dcb3a619e6e7e63fc66032363a9b46",
+      "finance/corpus.jsonl": "0a1ef89aaa2d4f2a983ea2538443981be92a4284a18fd6cd41395cc7902f4597",
+      "finance/dev.jsonl": "9e0ab5db603b18813ed62bf901202b8eddd863b35e36f2f4b3fb0c9b45f089ac",
+      "finance/test.jsonl": "c82ad05946727b6bf56d71039264a520159e362eab4460ae6217fa030414aeaa",
+      "finance/train.jsonl": "ff702d5db7d9f086f3d328c4ab7aae4f4bd3552a295c789212b3248da71527d6",
+      "law/corpus.jsonl": "a7920f15cfe5fd06f7f5075c856625b310d03e3f563882ab705d3164f18e3aa4",
+      "law/dev.jsonl": "476eb796842b7a05bb8f58b600da683a42ba7bf71456d90fd4acc7c7ed48bb73",
+      "law/test.jsonl": "65ecae97ca23052c0a0466ab60a40fa9ca0e24aa99b6947e311aed1327ebf59b",
+      "law/train.jsonl": "e0c83f2154a60e170cdbed790b88f48cf653a393b8cc78322ae9e3c52ea1df23",
+      "LICENSE": "da6a1fa3ceb4b333beda49f07fe0a0d2e9d249cc14b0bf4472f348a38e91924b",
+      "medicine/corpus.jsonl": "a45b98525f2623b7d9599aacf24874a677f2ac6ef1715acb130a69442d8fe6d4",
+      "medicine/dev.jsonl": "38f70ff7397bfd7e05e25d920662d6520ca8f97ab60dc0b00f11d9a19e6e62ac",
+      "medicine/test.jsonl": "329b8a2cc3b392ee9358373694ce1ae097cb50c5c6a6fee3664239adcd7265dd",
+      "medicine/train.jsonl": "da1f2960646ef13b3704d11827711b0696399ca2b8db8894c93fa1b6ce2bd2f1",
+      "natural_sciences/corpus.jsonl": "366df2e3022099a753ace6c11dd999e4fc51d3035cbef68e42fd372e257f48ba",
+      "natural_sciences/dev.jsonl": "c9d1a076be4d8ac41aa0f966d25752c4ebe90926fdd69d0f11d474a0e9a90d8e",
+      "natural_sciences/test.jsonl": "7bc9804bfd6d63f169e9da3e455d98da2da462f0d583b394c3cf83000223fcbc",
+      "natural_sciences/train.jsonl": "108d1e97711bd87bace3f840b8329eb1e376379f15d91f6ee54c8941494e3ac5",
+      "README.md": "3f49f4f0129ccf77e91b8b1f872c2805559f10cf7de56a7173a5c23b172a0835",
+      "social_sciences/corpus.jsonl": "89150e6cc66f4c58997c470d6cee6e2d37491d64e3fdef54d42fa808710449d3",
+      "social_sciences/dev.jsonl": "e54dd3b902c9b4c8817be4514520da18663e5fd0ec456486e3c9d1a3a636bebe",
+      "social_sciences/test.jsonl": "4dfe8e7404187742b9645aac993e170c9a833825cb0623cdb4c9c7e961708b1f",
+      "social_sciences/train.jsonl": "8789dc9a8d909afa4c0a7955645ec50d6d2553cadfcf525d2b54d6cf9413efa9",
+      "stats.json": "ea857d9ed1b95b7668804a065624b2cf8b0b86ecad7608a555aa22e4b41944e0"
+    }
+  },
+  "books": {
+    "education": "Action Research",
+    "finance": "Principles of Financial Accounting",
+    "law": "Introduction to Intellectual Property",
+    "medicine": "Nursing Assistant",
+    "natural_sciences": "Introduction to Soil Science",
+    "social_sciences": "Foundations of Aural Skills"
+  },
+  "splits": {
+    "development": "dev",
+    "final_test": "test",
+    "training_phase_2_only": "train"
+  },
+  "k": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "primary_metric": "Recall@1 macro-averaged over the six books",
+  "secondary_metrics": [
+    "Recall@3",
+    "nDCG@3",
+    "MRR@10",
+    "micro averages",
+    "per-book values",
+    "hallucination rate for generative systems"
+  ],
+  "systems": {
+    "bm25_content": {
+      "k1": 1.2,
+      "b": 0.75,
+      "fields": "section title plus full section content"
+    },
+    "bm25_title": {
+      "k1": 1.2,
+      "b": 0.75,
+      "fields": "section title only"
+    },
+    "e5_content": {
+      "model": "intfloat/e5-base-v2",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd",
+      "chunk_words": 256,
+      "stride_words": 200,
+      "pooling": "max over chunks of the section; passage text is title plus chunk",
+      "prefixes": [
+        "query: ",
+        "passage: "
+      ],
+      "max_length": 512
+    },
+    "arborvault_auto": {
+      "engine": "MemoryStore + retrieve(mode='auto') + TitleSelector, default limits",
+      "k": 10
+    },
+    "arborvault_navigation": {
+      "engine": "MemoryStore + retrieve(mode='navigation') + TitleSelector, default limits",
+      "k": 10
+    },
+    "stair_generate": {
+      "prompt": "Exact STAIR system/user prompt from stair-clean core/prompts.py; book title plus one ToC line per leaf",
+      "decoding": "greedy, max_new_tokens 128, chat template, thinking disabled where supported",
+      "parsing": "Python list literal; primary match is normalized title (casefold, whitespace) or a unique leading section number; STAIR strict exact match also reported",
+      "dtype": "bfloat16 on CUDA"
+    },
+    "stair_constrained": {
+      "prompt": "same as stair_generate",
+      "scoring": "sum of token log-probabilities of the assistant output '[\"<leaf title>\"]' for every leaf; full ranking, no hallucination possible",
+      "dtype": "bfloat16 on CUDA"
+    },
+    "stair_lora": {
+      "prompt": "same as stair_generate",
+      "completion": "newline, then '[\"<leaf title>\"]', then the tokenizer EOS token; prompt and completion are tokenized jointly and the loss covers only tokens after the prompt length (STAIR io_functions with TRL prompt/completion)",
+      "data": "train split of the same book only; dev and test are never used for training or early stopping",
+      "validation": {
+        "fraction": 0.1,
+        "seed": 42,
+        "source": "held out from the train split of the book"
+      },
+      "question_sets": {
+        "qa1": {
+          "note": "escalation step 2, declared before generation: denser synthetic questions from section content",
+          "generator": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "prompt": "STAIR question-generation prompt (stair-clean core/data/qa_generation.py), verbatim",
+          "inputs": "book title, section title and chunk text only; no train, dev or test query",
+          "chunk_words": 200,
+          "pairs_per_chunk": 6,
+          "decoding": "greedy, thinking disabled, bfloat16",
+          "max_new_tokens": 700
+        }
+      },
+      "adapters": {
+        "a0": {
+          "note": "stair-clean configs/base.yaml and args_builder defaults",
+          "rank": 16,
+          "alpha": 32,
+          "dropout": 0.1,
+          "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "down_proj", "up_proj"],
+          "learning_rate": 0.0001,
+          "lr_schedule": "constant_with_warmup",
+          "warmup_steps": 20,
+          "weight_decay": 0.05,
+          "betas": [0.9, 0.95],
+          "eps": 1e-10,
+          "max_grad_norm": 1.0,
+          "epochs": 3,
+          "examples_per_step": 16,
+          "eval_interval": 30,
+          "early_stopping_patience": 5,
+          "max_seq_length": 2048,
+          "seed": 42
+        },
+        "a1": {
+          "note": "escalation step 1 (training budget), declared after a0 failed the development gate and before a1 was trained",
+          "rank": 32,
+          "alpha": 64,
+          "dropout": 0.1,
+          "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "down_proj", "up_proj"],
+          "learning_rate": 0.0002,
+          "lr_schedule": "constant_with_warmup",
+          "warmup_steps": 20,
+          "weight_decay": 0.05,
+          "betas": [0.9, 0.95],
+          "eps": 1e-10,
+          "max_grad_norm": 1.0,
+          "epochs": 10,
+          "examples_per_step": 16,
+          "eval_interval": 30,
+          "early_stopping_patience": 5,
+          "max_seq_length": 2048,
+          "seed": 42
+        },
+        "a2": {
+          "note": "escalation step 2 (more synthetic questions), declared before training: a1 with question set qa1 added to the training queries; validation stays held out of the original train split",
+          "extra_questions": "qa1",
+          "rank": 32,
+          "alpha": 64,
+          "dropout": 0.1,
+          "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "down_proj", "up_proj"],
+          "learning_rate": 0.0002,
+          "lr_schedule": "constant_with_warmup",
+          "warmup_steps": 20,
+          "weight_decay": 0.05,
+          "betas": [0.9, 0.95],
+          "eps": 1e-10,
+          "max_grad_norm": 1.0,
+          "epochs": 10,
+          "examples_per_step": 16,
+          "eval_interval": 30,
+          "early_stopping_patience": 5,
+          "max_seq_length": 2048,
+          "seed": 42
+        },
+        "a3": {
+          "note": "declared before training, after a1 on Qwen3-1.7B kept an undertrained checkpoint: a1 with the checkpoint and early stopping chosen by exact-match accuracy on the held-out training queries (ties by loss) instead of validation loss",
+          "selection": "validation_accuracy",
+          "rank": 32,
+          "alpha": 64,
+          "dropout": 0.1,
+          "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "down_proj", "up_proj"],
+          "learning_rate": 0.0002,
+          "lr_schedule": "constant_with_warmup",
+          "warmup_steps": 20,
+          "weight_decay": 0.05,
+          "betas": [0.9, 0.95],
+          "eps": 1e-10,
+          "max_grad_norm": 1.0,
+          "epochs": 10,
+          "examples_per_step": 16,
+          "eval_interval": 30,
+          "early_stopping_patience": 5,
+          "max_seq_length": 2048,
+          "seed": 42
+        }
+      }
+    },
+    "stair_lora_generate": {
+      "adapter": "one LoRA adapter per book, declared under stair_lora.adapters",
+      "decoding": "as stair_generate: greedy, max_new_tokens 128, STAIR inference prompt",
+      "parsing": "as stair_generate"
+    },
+    "stair_lora_constrained": {
+      "adapter": "one LoRA adapter per book, declared under stair_lora.adapters",
+      "scoring": "sum of token log-probabilities of the training-format completion, EOS included, for every leaf; full ranking, no hallucination possible"
+    },
+    "llm_models": {
+      "Qwen/Qwen2.5-0.5B-Instruct": {
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "note": "STAIR repository default"
+      },
+      "Qwen/Qwen3-1.7B": {
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "note": "small model in the family already used by ArborVault"
+      }
+    }
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 42,
+    "unit": "gold section within each book; queries generated from the same section are not independent",
+    "stratified_by": "book"
+  },
+  "development_rules": "Phase 1: dev may choose among the declared LLM models and between stair_generate and stair_constrained only. Phase 2: dev may choose among the declared LLM models, the adapters declared under stair_lora.adapters before they are trained, and between stair_lora_generate and stair_lora_constrained. No other tuning. Test is scored once per system after the protocol is committed.",
+  "test_plan": {
+    "note": "Each system below is scored once on the test split after this file is committed. No system, model, adapter or setting changes after the first test score.",
+    "phase_1": [
+      "bm25_content",
+      "bm25_title",
+      "e5_content",
+      "arborvault_auto",
+      "arborvault_navigation",
+      "stair_constrained with Qwen/Qwen3-1.7B (best zero-shot STAIR variant on development)"
+    ],
+    "phase_2_primary": "stair_lora_generate with Qwen/Qwen3-1.7B and adapter a3",
+    "phase_2_secondary": "stair_lora_constrained with Qwen/Qwen3-1.7B and adapter a3 (full ranking)",
+    "adapter_a3_sha256": {
+      "education": "0da15825c68c23fdaf427f5171372307afcfda04a1c467011f65eaff8a9db0cb",
+      "finance": "11b7f4207b486789aefce498a70dfe4f6a74096e7240627c2267379e6a17bd36",
+      "law": "7315986260fdcbad28349060b6b5674b40d2e147cce85dfac48e286eaa42b444",
+      "medicine": "852ed76955e032bd60600ff2422165a3c7d6e19aa1ea4bc18aaa3bf67237abcc",
+      "natural_sciences": "40f863299e3d6164ee25c02b7a2c8dcc5d7740ea052f2ac022bb8adc05520a55",
+      "social_sciences": "84019a780dfbd5d9ed3420f706b1c1b4352e4ff16811860ff73253e23c5e8ffe"
+    }
+  },
+  "maximum_new_cloud_spend_usd": 5,
+  "cloud_spend_approval": "2026-11-16: the project owner approved up to 5 USD of rented GPU time for phase 2, on top of the earlier cumulative estimate; the pod is created with automatic termination so the cap cannot be exceeded",
+  "previous_cumulative_estimated_usd": 7.94877,
+  "cumulative_budget_usd": 12.94877,
+  "hardware": "Local NVIDIA RTX 5070 Laptop GPU, 8 GB; CPU for lexical systems; phase 2 also uses one rented NVIDIA RTX 4090, 24 GB, at 0.89 USD per hour"
+}

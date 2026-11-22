@@ -16,8 +16,8 @@ verified paper reproduction is claimed.
 
 The [protocol](searchtome-v1-protocol.md), its
 [phase 2 addendum](searchtome-v1-phase2-addendum.md), the code, the configuration
-and the SHA-256 hashes of the six selected adapters were committed in `d5b64df`
-(branch `searchtome-v1-stair`) on 2026-11-16, before any test query was scored. The
+and the SHA-256 hashes of the six selected adapters were committed in `2c6ddfb`
+on 2026-11-16, before any test query was scored. The
 test runs used an export of that commit; adapter hashes were checked against the
 configuration before the runs started. Each system was scored once. Nothing was
 retrained, changed or rerun afterwards.
@@ -25,7 +25,10 @@ retrained, changed or rerun afterwards.
 Unlike earlier experiments in this repository, the freezing commit was made locally
 and published together with these results. Its order relative to the test is
 recorded by the commit history and the run metadata, not by a hosting timestamp
-that precedes the test.
+that precedes the test. On 2026-11-22 the messages of that commit and of the two
+that followed were amended, which changed their ids and nothing else: files,
+author and dates are identical. The freezing commit was first published as
+`d5b64df`.
 
 The per-question rows of every test and development run, the training logs and a
 hash manifest are in the [artifacts](benchmarks/searchtome-v1/README.md);

@@ -4,7 +4,7 @@ See the [results](../../searchtome-v1-results.md), the
 [protocol](../../searchtome-v1-protocol.md), its
 [phase 2 addendum](../../searchtome-v1-phase2-addendum.md) and the
 [dataset card](../../../datasets/searchtome-v1/README.md). Protocol, addendum,
-configuration and code were frozen in commit `d5b64df` before any test question was
+configuration and code were frozen in commit `2c6ddfb` before any test question was
 scored.
 
 ## What is here

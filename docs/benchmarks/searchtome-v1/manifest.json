@@ -1,6 +1,6 @@
 {
   "id": "searchtome-v1",
-  "freeze_commit": "d5b64df77f8b0ed520e41eaf7f0a83bef93e18a1",
+  "freeze_commit": "2c6ddfb85ccb30d3689e86fa3d4d84dcb6f26312",
   "config_sha256": "cb65cf92a0ebc44c20d3ee9ca190e16809573c023cb2b63f0b0d11881d82e812",
   "source": {
     "dataset": "meghanadh/SearchTome",

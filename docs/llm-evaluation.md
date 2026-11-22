@@ -1,7 +1,7 @@
 # Base model, fine-tuning and reproducible evaluation
 
 The first measured local baseline uses [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B)
-with the explicit Ollama tag `qwen3:4b-q4_K_M`; see [local setup and results](local-ollama.md).
+with the explicit Ollama tag `qwen3:4b-q4_K_M`; see [local setup and results](engine/local-ollama.md).
 The first Qwen3 routing adapter has now been trained and evaluated on Runpod; use the
 [measured QLoRA recipe](qwen3-fine-tuning.md) and [matched results](evaluation.md#qwen3-4b-qlora-on-runpod).
 It does not demonstrate an overall improvement, and its weights are not hosted on Hugging Face.
@@ -20,7 +20,7 @@ your secret manager/environment: it must identify a migrated, disposable Postgre
 using the restricted runtime role. The runner inserts and removes a random evaluation tenant.
 Do not point it at production. Then configure provider access locally:
 
-For a subscription-free local run, follow [the Qwen3-4B guide](local-ollama.md).
+For a subscription-free local run, follow [the Qwen3-4B guide](engine/local-ollama.md).
 For optional cloud evaluation:
 
 ```sh

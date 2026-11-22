@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Return to STAIR's own task on SearchTome v1: section retrieval from the table of
+  contents, six books, 6,005 test questions. Add BM25, E5, engine and zero-shot
+  baselines, per-book LoRA training following the released STAIR settings, and a
+  runner that refuses test scoring until the protocol is frozen.
+- On the frozen test, per-book LoRA on Qwen3-1.7B reaches macro Recall@1 0.707
+  against 0.609 for BM25 over content (+0.098 [+0.068, +0.129]) and is not separated
+  from E5 (0.722). Questions are synthetic and in-distribution; nothing changes in
+  the engine. See the [results](docs/searchtome-v1-results.md).
+- Publish the per-question rows of all 25 SearchTome runs, the 36 training logs and
+  a hash manifest in [`docs/benchmarks/searchtome-v1/`](docs/benchmarks/searchtome-v1/README.md),
+  with `scripts/verify_searchtome_v1.py` and a test that recompute the primary
+  comparison from them.
+- Refocus the README on that goal. Move the experiment history to the
+  [research log](docs/research-log.md) and the engine reference to
+  [`docs/engine/`](docs/engine/README.md), with an [index](docs/README.md).
+  Documents of earlier experiments keep their published, hash-pinned paths.
+
 - Fix verifier pair tokenization for Transformers 5. Add pinned real-tokenizer
   regression checks and a feature-only recovery command with source and artifact
   provenance. All 39 targeted GPU-environment tests pass; retrieval outputs remain

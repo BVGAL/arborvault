@@ -101,6 +101,6 @@ PostgreSQL and MiniLM ran in Linux containers on CPU. Timings are a single seque
 with a warm-up and uncleared prefix caches, so the faster second LLM method can benefit from
 cache reuse. They are diagnostic, not a controlled hardware/performance comparison.
 
-See [the measured results](evaluation.md#local-qwen3-4b-baseline) and the raw reports linked
+See [the measured results](../evaluation.md#local-qwen3-4b-baseline) and the raw reports linked
 there. Fine-tuning, independent annotation review, unseen corpora and answer generation
 evaluation remain separate work.

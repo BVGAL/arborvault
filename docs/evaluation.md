@@ -229,7 +229,7 @@ output tokens. Development used 64 calls, 38,682 input tokens and 346 output tok
 without failures. One synthetic warm-up per run is excluded from those counts. The largest
 test prompt was 2,113 tokens, below the 8,192-token context. Artifact hashes stayed unchanged.
 
-[Reproduction instructions](local-ollama.md) specify Ollama 0.40.16, explicit tag
+[Reproduction instructions](engine/local-ollama.md) specify Ollama 0.40.16, explicit tag
 `qwen3:4b-q4_K_M`, Q4_K_M, thinking off, temperature 0, seed 0 and output cap 256. The generic
 `qwen3:4b` tag pointed to Thinking-2507 and was rejected during installation preflight.
 No custom template or weight change was used in the benchmark. Ollama does not attest the

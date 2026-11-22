@@ -11,8 +11,8 @@ Validation of the initial MVP used Linux containers with Python 3.12 and Postgre
 - Docker Compose built and started the migration, database and non-root API successfully.
   `/readyz` returned ready; a real HTTP upload/query retrieved the synthetic backup passage.
 - Ruff checks and Git whitespace checks passed.
-- The [dense retrieval smoke benchmark](benchmarks/synthetic-dense.json) completed with
-  local MiniLM embeddings. See [evaluation limitations](evaluation.md).
+- The [dense retrieval smoke benchmark](../benchmarks/synthetic-dense.json) completed with
+  local MiniLM embeddings. See [evaluation limitations](../evaluation.md).
 - `pip-audit` reported no known vulnerabilities in the final installed test environment
   after upgrading pip. The local ArborVault package is not covered by an advisory database;
   dependency scanning is not a security audit of application code or container OS packages.

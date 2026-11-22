@@ -4,7 +4,10 @@ Copyright 2026 ArborVault contributors
 Independent research software inspired by the document-structure retrieval direction in
 STAIR (STructure Aware Information Retriever), Kumar et al., arXiv:2609.03874v2 (2026).
 Not affiliated with, endorsed by, or an official implementation of IBM or the authors.
-No STAIR source code, model weights, book corpus or SearchTome data is bundled.
+The prompt texts used to evaluate the method are quoted from the code released by the
+STAIR authors, with attribution, in src/arborvault/searchtome.py and
+src/arborvault/searchtome_questions.py. No other STAIR source code, and no model
+weights, book corpus or SearchTome data, is bundled.
 
 The public-docs-v1 evaluation corpus includes unmodified public FastAPI and HTTPX
 documentation under their respective MIT and BSD-3-Clause licenses. Complete notices,

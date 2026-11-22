@@ -1,0 +1,23 @@
+{
+  "system": "stair_lora_generate",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "a1",
+  "split": "dev",
+  "domains": [
+    "education",
+    "finance",
+    "law",
+    "medicine",
+    "natural_sciences",
+    "social_sciences"
+  ],
+  "seconds": 504.37312154402025,
+  "runtime": {
+    "python": "3.11.11",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.2",
+    "cuda": "NVIDIA GeForce RTX 4090"
+  },
+  "source_revision": "48d3b3545950b3857dc3657fb22e4b79b8ed8df5"
+}

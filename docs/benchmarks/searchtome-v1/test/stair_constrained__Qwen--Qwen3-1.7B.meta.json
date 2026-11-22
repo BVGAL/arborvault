@@ -1,0 +1,23 @@
+{
+  "system": "stair_constrained",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "split": "test",
+  "domains": [
+    "education",
+    "finance",
+    "law",
+    "medicine",
+    "natural_sciences",
+    "social_sciences"
+  ],
+  "seconds": 4555.456621661084,
+  "runtime": {
+    "python": "3.11.11",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.2",
+    "cuda": "NVIDIA GeForce RTX 4090"
+  },
+  "source_revision": "48d3b3545950b3857dc3657fb22e4b79b8ed8df5"
+}

@@ -1,0 +1,22 @@
+{
+  "system": "bm25_title",
+  "model": null,
+  "split": "dev",
+  "domains": [
+    "education",
+    "finance",
+    "law",
+    "medicine",
+    "natural_sciences",
+    "social_sciences"
+  ],
+  "seconds": 0.14100000000325963,
+  "runtime": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.22.2",
+    "cuda": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "source_revision": "48d3b3545950b3857dc3657fb22e4b79b8ed8df5"
+}

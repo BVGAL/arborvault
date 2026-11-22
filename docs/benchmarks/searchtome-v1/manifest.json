@@ -1,0 +1,403 @@
+{
+  "id": "searchtome-v1",
+  "freeze_commit": "d5b64df77f8b0ed520e41eaf7f0a83bef93e18a1",
+  "config_sha256": "cb65cf92a0ebc44c20d3ee9ca190e16809573c023cb2b63f0b0d11881d82e812",
+  "source": {
+    "dataset": "meghanadh/SearchTome",
+    "revision": "48d3b3545950b3857dc3657fb22e4b79b8ed8df5",
+    "license": "CC-BY-SA-4.0"
+  },
+  "note": "Rows hold question ids, gold and ranked leaf indexes, metrics and, for generative systems, the generated text. Adapter weights are not published; their SHA-256 hashes are recorded here.",
+  "adapters_sha256": {
+    "Qwen--Qwen2.5-0.5B-Instruct/a0/education": "e5a69514f95e2d33137529a85462e4e9d32a05f91f965af9464557bf4f0a97fb",
+    "Qwen--Qwen2.5-0.5B-Instruct/a0/finance": "80b1c2cb72b322a7d5fc8b0bc2d3d6c6ed98ffe8371665becf22e4580e30b5d3",
+    "Qwen--Qwen2.5-0.5B-Instruct/a0/law": "5ca1c17146e3cf999d3d3b71fca6b65e90e2b398b3b45cde25f69d84196fed15",
+    "Qwen--Qwen2.5-0.5B-Instruct/a0/medicine": "231f4af0a037d6bc089cb6ad52e544ca2108bac70711339feb2a1d69718242b8",
+    "Qwen--Qwen2.5-0.5B-Instruct/a0/natural_sciences": "c3368f37e5316e1a89972266d032b5cfbdc5cd00fa918893a8d672b49a4854c6",
+    "Qwen--Qwen2.5-0.5B-Instruct/a0/social_sciences": "e2123d2f0fd8614ed44604414dcbb211c96e37d7538f2869d60ffe9604707844",
+    "Qwen--Qwen2.5-0.5B-Instruct/a1/education": "0f9794a9b75f3699b5f127b992834a624ff9486cb149385d529f5a73c3e820bd",
+    "Qwen--Qwen2.5-0.5B-Instruct/a1/finance": "2db36991c296dc23418a9f785b88fb3f675d6feea2faa06da0465af72c34fcc8",
+    "Qwen--Qwen2.5-0.5B-Instruct/a1/law": "d2eef58b8864f063650ede8f395627b14f1f5cceb20964f1f4c405351004049d",
+    "Qwen--Qwen2.5-0.5B-Instruct/a1/medicine": "b0ff1dc0d82d815ccb70e086d6eb6de5345cad30e7ab37f77d865957ac493e6c",
+    "Qwen--Qwen2.5-0.5B-Instruct/a1/natural_sciences": "9e34419b5c3e6904b4a978a2480a6045d3029c3c8f143c732fa600d02b127e2c",
+    "Qwen--Qwen2.5-0.5B-Instruct/a1/social_sciences": "46ef73c8eaa985588e71c21d4b88e2770430c541f893110832aa8f9a3caf6dd2",
+    "Qwen--Qwen2.5-0.5B-Instruct/a3/education": "88c848a354238f14b73059cfdedae629794725b6cc3ea6694f7ee74b649eaf53",
+    "Qwen--Qwen2.5-0.5B-Instruct/a3/finance": "6c48de5a727bfc3c7d551a727224b284a9469485fc55a7333b03064228a275ef",
+    "Qwen--Qwen2.5-0.5B-Instruct/a3/law": "4a99e9f49fe4ef7a60f645def21993a882910086474572228657a955b27c2ca5",
+    "Qwen--Qwen2.5-0.5B-Instruct/a3/medicine": "eaa1d8cf9ccdeedae560547d3341eb2ae1b947216e2a862b6bc2f6f8fc0e05a6",
+    "Qwen--Qwen2.5-0.5B-Instruct/a3/natural_sciences": "19ce9be20369f339b20cf9358df54842501832266348c83adbdcb4b5e1737386",
+    "Qwen--Qwen2.5-0.5B-Instruct/a3/social_sciences": "950e4a49dc424cf71d7e23a596cc5b5084d7eef929ff3a7c4b5ba97ad2e88294",
+    "Qwen--Qwen3-1.7B/a0/education": "20a24318b07c4696a44fa18d28b83c3233a4b9b197ccf60f99b4df09e555fd05",
+    "Qwen--Qwen3-1.7B/a0/finance": "8ebe5f145378636ff32eff59ff8dd70cd42a0d73db2028cad97c96c455180025",
+    "Qwen--Qwen3-1.7B/a0/law": "bb557e16628ef316a64f8b9761c1fc254f1b1ced882bd300d29a765b1c19010f",
+    "Qwen--Qwen3-1.7B/a0/medicine": "bd94ad87c92ae08bfc409d3ee5725c7240f1ec01e39dff53d3f0575577bf52f2",
+    "Qwen--Qwen3-1.7B/a0/natural_sciences": "ca7098031e6866ea621aec958d30f253c23b8745e6e2a0eb834594e8b8f06f7d",
+    "Qwen--Qwen3-1.7B/a0/social_sciences": "48b68a67536f9b805c8ffb9482652201beec7bf1d0902b49e5768acb62369245",
+    "Qwen--Qwen3-1.7B/a1/education": "3a69df026eeb28821eb7f35d5bda188e999aa2f983bffd835b0fd72bea7e7b1a",
+    "Qwen--Qwen3-1.7B/a1/finance": "0b4a339be63147ee24c5ea6a28e68cb4231e4b9014b67aca57ad2baf18afb93b",
+    "Qwen--Qwen3-1.7B/a1/law": "6b54799fcc581514329b038d688f0a5735b27315a61690fd8c5ad679e69ad485",
+    "Qwen--Qwen3-1.7B/a1/medicine": "ba19fb0487032f013da2721a9be29794d6c1819860db6142044ab1d02bd75c03",
+    "Qwen--Qwen3-1.7B/a1/natural_sciences": "916ce5da517ef425468d9323e94c6621b6c07b4bee962184ac58503f4b07513f",
+    "Qwen--Qwen3-1.7B/a1/social_sciences": "5f47b249e14e507b1a327b0080bc21dbd39501510de6d144ce13c527b692aa40",
+    "Qwen--Qwen3-1.7B/a3/education": "0da15825c68c23fdaf427f5171372307afcfda04a1c467011f65eaff8a9db0cb",
+    "Qwen--Qwen3-1.7B/a3/finance": "11b7f4207b486789aefce498a70dfe4f6a74096e7240627c2267379e6a17bd36",
+    "Qwen--Qwen3-1.7B/a3/law": "7315986260fdcbad28349060b6b5674b40d2e147cce85dfac48e286eaa42b444",
+    "Qwen--Qwen3-1.7B/a3/medicine": "852ed76955e032bd60600ff2422165a3c7d6e19aa1ea4bc18aaa3bf67237abcc",
+    "Qwen--Qwen3-1.7B/a3/natural_sciences": "40f863299e3d6164ee25c02b7a2c8dcc5d7740ea052f2ac022bb8adc05520a55",
+    "Qwen--Qwen3-1.7B/a3/social_sciences": "84019a780dfbd5d9ed3420f706b1c1b4352e4ff16811860ff73253e23c5e8ffe"
+  },
+  "files": {
+    "dev/arborvault_auto.jsonl": {
+      "sha256": "a3b2aa3ab375ea28ba60ba1cbab2f88287d0fffdd32c1ee6db659a6df891dbea",
+      "bytes": 304010
+    },
+    "dev/arborvault_auto.meta.json": {
+      "sha256": "b64cf8437bf979da7e240e029cbdb27d4308e2c46b01b6f0742e4009d5402874",
+      "bytes": 489
+    },
+    "dev/arborvault_navigation.jsonl": {
+      "sha256": "950e3e3a6883e398c3cf7814892c9dedfa43a7970ccc603dcf7211c70fa78181",
+      "bytes": 277056
+    },
+    "dev/arborvault_navigation.meta.json": {
+      "sha256": "2098b1b6288bf266e8c99074df8a0b6365f45f405459affae2d32c9544878b69",
+      "bytes": 494
+    },
+    "dev/bm25_content.jsonl": {
+      "sha256": "d418b3c5d1f5380e2f5d0a824d1f76856d3a5b8a8b8b1c83cb6bf7cc2b116fbb",
+      "bytes": 241816
+    },
+    "dev/bm25_content.meta.json": {
+      "sha256": "0c82c8876b31bcd70af40e1c95a7b02b89b409da5b68d1270cd63b840d1637ed",
+      "bytes": 487
+    },
+    "dev/bm25_title.jsonl": {
+      "sha256": "493a1f66351b2804353afafd8bf138d26e390ed09591f51571acc9560a4a056b",
+      "bytes": 240632
+    },
+    "dev/bm25_title.meta.json": {
+      "sha256": "abab81187a6202ca22734f5fce831dc41b523338647f2da4b6c763558754362c",
+      "bytes": 486
+    },
+    "dev/e5_content.jsonl": {
+      "sha256": "094e262cedc9b7d396395a082fbc10008fb9d9572c0e4da2b1292d0c073a1c00",
+      "bytes": 241528
+    },
+    "dev/e5_content.meta.json": {
+      "sha256": "6d076a86bc89ab4877b0c10bd70b06cf5472cb2648c0d0dc19ef9960a57fe389",
+      "bytes": 484
+    },
+    "dev/stair_constrained__Qwen--Qwen2.5-0.5B-Instruct.jsonl": {
+      "sha256": "55bd1e7cb1b682d7291bf05bcfd53830658e29b2d8b2902b68ca8677565aa1c9",
+      "bytes": 289090
+    },
+    "dev/stair_constrained__Qwen--Qwen2.5-0.5B-Instruct.meta.json": {
+      "sha256": "59118eb58ab4e3af3a3f0d658a03638c65c4831b27ac08ce74073e296bed0882",
+      "bytes": 515
+    },
+    "dev/stair_constrained__Qwen--Qwen3-1.7B.jsonl": {
+      "sha256": "91a3466b777df9dfc593dacf61f9cacfd01dde1c073fa7dddbe1bcefaa88336c",
+      "bytes": 291159
+    },
+    "dev/stair_constrained__Qwen--Qwen3-1.7B.meta.json": {
+      "sha256": "2f5b0937620ed74cdf6571bc2e41b791786b43ce639eaf7444e1f1c9ffe35b06",
+      "bytes": 505
+    },
+    "dev/stair_generate__Qwen--Qwen2.5-0.5B-Instruct.jsonl": {
+      "sha256": "0d66b72ece779a5858e893038fd6300c0301c420a3a1472c7177cbe0285f5ece",
+      "bytes": 488123
+    },
+    "dev/stair_generate__Qwen--Qwen2.5-0.5B-Instruct.meta.json": {
+      "sha256": "673d49c190083b1e12add719de76bcbb875f47edfad889e836050a032431af96",
+      "bytes": 502
+    },
+    "dev/stair_generate__Qwen--Qwen3-1.7B.jsonl": {
+      "sha256": "1ae97245d21c1390d89c71219cf6c6d618409fdd443b93b933d5964d24bbec02",
+      "bytes": 613486
+    },
+    "dev/stair_generate__Qwen--Qwen3-1.7B.meta.json": {
+      "sha256": "ed55d27a887a61b79e267f31a0cd946d394602229c50da5fe3f67625cb0f411a",
+      "bytes": 502
+    },
+    "dev/stair_lora_constrained__Qwen--Qwen2.5-0.5B-Instruct__a0.jsonl": {
+      "sha256": "234ebc63e3221f7c8764125bb3eb657b12cd3318137c589544aa7cb493c6792a",
+      "bytes": 292303
+    },
+    "dev/stair_lora_constrained__Qwen--Qwen2.5-0.5B-Instruct__a0.meta.json": {
+      "sha256": "8ded718cd94e4fc3ee547478a4e0becbcc5713c1fc6a53649a1edf29059f76c7",
+      "bytes": 528
+    },
+    "dev/stair_lora_constrained__Qwen--Qwen3-1.7B__a3.jsonl": {
+      "sha256": "9888d11bacced2b8726939104c63034b1501888f4caf8e0fa9498bf52e20a9e9",
+      "bytes": 292087
+    },
+    "dev/stair_lora_constrained__Qwen--Qwen3-1.7B__a3.meta.json": {
+      "sha256": "b355a14c7d9168080608527d692bb9774adc6f32e0b35728ff7f13518e8b74bf",
+      "bytes": 537
+    },
+    "dev/stair_lora_generate__Qwen--Qwen2.5-0.5B-Instruct__a0.jsonl": {
+      "sha256": "38a7f86ce5d258eb5218ed1ee5eddaa513b2a5e370f98a2bd087da3dadaec99c",
+      "bytes": 431356
+    },
+    "dev/stair_lora_generate__Qwen--Qwen2.5-0.5B-Instruct__a0.meta.json": {
+      "sha256": "a042b8b0b04001bd4976366e39432d112f5e1520c468116e450bd840097bbf8e",
+      "bytes": 536
+    },
+    "dev/stair_lora_generate__Qwen--Qwen2.5-0.5B-Instruct__a1.jsonl": {
+      "sha256": "4148dab537d40702011ea65701a112d689681d73eeed7ef34beb46396d1ea256",
+      "bytes": 432041
+    },
+    "dev/stair_lora_generate__Qwen--Qwen2.5-0.5B-Instruct__a1.meta.json": {
+      "sha256": "be502986803d746c9f114a81add74e2a0c1614fd8d1a07e6aa1e45a24e9cf038",
+      "bytes": 546
+    },
+    "dev/stair_lora_generate__Qwen--Qwen2.5-0.5B-Instruct__a3.jsonl": {
+      "sha256": "eb839f0a6a7ccdca33d98e357da40ff82a5fa2ce29c9a3333e2defddacb2102f",
+      "bytes": 432149
+    },
+    "dev/stair_lora_generate__Qwen--Qwen2.5-0.5B-Instruct__a3.meta.json": {
+      "sha256": "114c9c20c9cd9658a663ee996115d07431053b31d57c41d58fa7cf281439c413",
+      "bytes": 545
+    },
+    "dev/stair_lora_generate__Qwen--Qwen3-1.7B__a0.jsonl": {
+      "sha256": "cca83c1941cb3589a938d1ae36c40e9b7bf50b02dfc4eca0c862f7bcd99f0d6e",
+      "bytes": 432996
+    },
+    "dev/stair_lora_generate__Qwen--Qwen3-1.7B__a0.meta.json": {
+      "sha256": "e1e22bac30955deb3558547f9acca0cd36aeef58851d215fc1499ddb634486c8",
+      "bytes": 534
+    },
+    "dev/stair_lora_generate__Qwen--Qwen3-1.7B__a1.jsonl": {
+      "sha256": "4b0ba79f45fcde9c7bc599e1ba16d9ec6d95496aa697b8fdb3943333ea0e6e4d",
+      "bytes": 433077
+    },
+    "dev/stair_lora_generate__Qwen--Qwen3-1.7B__a1.meta.json": {
+      "sha256": "2f1d2351837972b969c25496e6dea29bf4f9a5a3564f061276f3d4b5ed81e3d3",
+      "bytes": 534
+    },
+    "dev/stair_lora_generate__Qwen--Qwen3-1.7B__a3.jsonl": {
+      "sha256": "ec868b322bd3e3a41ffa5fe6e238aa6761a5ec4c5d32bb7c63f689fd5a115650",
+      "bytes": 433142
+    },
+    "dev/stair_lora_generate__Qwen--Qwen3-1.7B__a3.meta.json": {
+      "sha256": "48b727671880ba14c0826c82dfe17daa1f8a81aef62042818ab8d9a3e186d008",
+      "bytes": 534
+    },
+    "dev/summary.json": {
+      "sha256": "471a2238a8aabf715e532e6fa29cf846780d0ba54670946b5c469b4168e34bdb",
+      "bytes": 59647
+    },
+    "test/arborvault_auto.jsonl": {
+      "sha256": "17f502b6b3770d31eea11afb190a62e41d1846d4ec5115bd1e6b6e79f814a0eb",
+      "bytes": 1738720
+    },
+    "test/arborvault_auto.meta.json": {
+      "sha256": "162b04d4599c8fa430db2906b8147b4fe62a58d8f98aa079bda61d098665f779",
+      "bytes": 510
+    },
+    "test/arborvault_navigation.jsonl": {
+      "sha256": "79f7c580de2aa58ef23ad2f0cc3aff3f9c722685455ed5c6cdad5e163b3f03bf",
+      "bytes": 1584476
+    },
+    "test/arborvault_navigation.meta.json": {
+      "sha256": "4e9721a5674358d5ab606f2cc57c738e63db8f38d3caf65c36848313f2ed65f3",
+      "bytes": 515
+    },
+    "test/bm25_content.jsonl": {
+      "sha256": "f92416bf651b7f735cf829f40587830de6999244fe38514480a2613447dbb0b4",
+      "bytes": 1386413
+    },
+    "test/bm25_content.meta.json": {
+      "sha256": "8e4704fff2ead46adaf361c4db7c47c4d828e6a714294bc604610d2c0afba455",
+      "bytes": 506
+    },
+    "test/bm25_title.jsonl": {
+      "sha256": "18d9e9aeb89621e889b7770977b4a4be7a31b1a0d4f0d2866fef9f21409a6cfe",
+      "bytes": 1376746
+    },
+    "test/bm25_title.meta.json": {
+      "sha256": "c8ab2f58f60879ebec0cc280fe1999c13b9cc3fb929df12fa4b01bf988985b97",
+      "bytes": 505
+    },
+    "test/e5_content.jsonl": {
+      "sha256": "f16fb32b69c6dc18df5b0b456062809dd5e85e1706503c6f4142dc5be7f14734",
+      "bytes": 1382862
+    },
+    "test/e5_content.meta.json": {
+      "sha256": "5456d0c178a832d0a00eb3e8a80be3f69a8117c8e789191dd5397a00a756064f",
+      "bytes": 504
+    },
+    "test/stair_constrained__Qwen--Qwen3-1.7B.jsonl": {
+      "sha256": "78a043cf471f2c5733dd2bb71f9c5b110880fc29e5bc285e0406d4a495224853",
+      "bytes": 1665156
+    },
+    "test/stair_constrained__Qwen--Qwen3-1.7B.meta.json": {
+      "sha256": "19ff2164a4c5ea8fcc063e7b7b44969966db32b06b0f4dc8f8c002a53205e4a6",
+      "bytes": 533
+    },
+    "test/stair_lora_constrained__Qwen--Qwen3-1.7B__a3.jsonl": {
+      "sha256": "2b3cbbd1ed23c1e84fc531d11a599d49847859648f57d77e3f88923c7f51146c",
+      "bytes": 1669553
+    },
+    "test/stair_lora_constrained__Qwen--Qwen3-1.7B__a3.meta.json": {
+      "sha256": "bafa5c817ef4112881b8fc61cad0f8e5e275f3e064a556c36bef00cfa5285ddd",
+      "bytes": 538
+    },
+    "test/stair_lora_generate__Qwen--Qwen3-1.7B__a3.jsonl": {
+      "sha256": "27ee4e16e0dd84302d83b63f04f316444309e24f667b95767b95d280164f4314",
+      "bytes": 2465773
+    },
+    "test/stair_lora_generate__Qwen--Qwen3-1.7B__a3.meta.json": {
+      "sha256": "04fb0675ace832d05d4c155607666224097d15266085c00fca6b2c3460e2cd32",
+      "bytes": 536
+    },
+    "test/summary.json": {
+      "sha256": "d4483095319df942680d227f8255bf4aeea3869dc9593af07f82e86e9e230af0",
+      "bytes": 26574
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a0/education.json": {
+      "sha256": "5b921f26dabf76c6bf6c39d0819ad4ca4a17d5f306d3539065ad2ca445c73659",
+      "bytes": 4353
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a0/finance.json": {
+      "sha256": "2d70d653d267a8ce964149dcf115d1f2147cc384c7cdf5f84209c8d7417c1bd8",
+      "bytes": 12000
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a0/law.json": {
+      "sha256": "3b1e5494dfc8fb66eb2266354328321f51a180074bf55b0396e4aaec0b3d0713",
+      "bytes": 7835
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a0/medicine.json": {
+      "sha256": "3fcbb71d34227958a9364fe0793980aa88f846954a37c7a7ff02fd04bec5fc79",
+      "bytes": 18613
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a0/natural_sciences.json": {
+      "sha256": "5303af331ffdff0965a62204dd19962e1195c6d377d1a0f0aba1f0e8e3a4003a",
+      "bytes": 5866
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a0/social_sciences.json": {
+      "sha256": "010861cb63026516e66d70c4a1f3cba3833f37fa2c801ec6369dc419ac2e87f2",
+      "bytes": 8458
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a1/education.json": {
+      "sha256": "a7f74d6f2e67399f46a152d74724ae60f127e3eb86725cb367f86a4ce908d404",
+      "bytes": 13696
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a1/finance.json": {
+      "sha256": "34da7981b79c368dbb764616f850c670c2c3d84949757b1d24f7c1db2ddb5f30",
+      "bytes": 24528
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a1/law.json": {
+      "sha256": "2c6ac478f0c0949b9dba67ed88660cb85d1a056865849ca73c3e7e44f642a2f7",
+      "bytes": 24680
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a1/medicine.json": {
+      "sha256": "244727732ee5f5c497696649dbb5879d8749060275f7f61cf5504db38cae9971",
+      "bytes": 37929
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a1/natural_sciences.json": {
+      "sha256": "300796e365c984f402f2d8219a2db924e1d5f2aa8f4af40cdd50f709a921a17a",
+      "bytes": 18842
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a1/social_sciences.json": {
+      "sha256": "cee677dc6137321b36f6b37bfbb0d611e0024202602cd9d0b69c5dc838f6355e",
+      "bytes": 17936
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a3/education.json": {
+      "sha256": "0da1c9f09a83ab05684d6899da43e858c96a31e18483c12f7acb7e9ac1b7ea2f",
+      "bytes": 14108
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a3/finance.json": {
+      "sha256": "7046d5f5903b31eeceaea85a4132a270160b45d27347205d2ef7c1280868ad16",
+      "bytes": 40368
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a3/law.json": {
+      "sha256": "8527eb5dd4a8f982b994df1d07c0a216656cdaf87b38bd1cf7827528b19f039c",
+      "bytes": 26233
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a3/medicine.json": {
+      "sha256": "e14fbff7fe3622a132a6a2a29b90edae69eaeda0d16f42ad28bdcc24c39dfae4",
+      "bytes": 18470
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a3/natural_sciences.json": {
+      "sha256": "bf91f6d88f4017779b8b95bdc035d3ae37ffd71c685d7ee44eab1e20737a533c",
+      "bytes": 19395
+    },
+    "training/Qwen--Qwen2.5-0.5B-Instruct/a3/social_sciences.json": {
+      "sha256": "b715d94314345979c3bd16c30121c91aa66d95865d2af596b66deb6e3f779713",
+      "bytes": 28296
+    },
+    "training/Qwen--Qwen3-1.7B/a0/education.json": {
+      "sha256": "1ecaae35f0f438a08ed3143baffde0961700cb566a6ab9e4ddf268c3552b351f",
+      "bytes": 4339
+    },
+    "training/Qwen--Qwen3-1.7B/a0/finance.json": {
+      "sha256": "c3bb2f16d3bd0b0fd04e18d2b03ee4268f5807066fe839d92a4f836d1c46fe3d",
+      "bytes": 12007
+    },
+    "training/Qwen--Qwen3-1.7B/a0/law.json": {
+      "sha256": "c00235ee7168107baffbae35f4f23762935a048d9218f1fdfb133d7d65a7c30c",
+      "bytes": 7836
+    },
+    "training/Qwen--Qwen3-1.7B/a0/medicine.json": {
+      "sha256": "6d50a94ad42a1c8b0394bac8d1c2527ca38b6326e47ea085c5f1bd113c086b81",
+      "bytes": 18659
+    },
+    "training/Qwen--Qwen3-1.7B/a0/natural_sciences.json": {
+      "sha256": "a21b54ecb9dbe5bb7cea067edd9e3a61f165bc29fb76dbf27fcb2dd145d756e9",
+      "bytes": 5871
+    },
+    "training/Qwen--Qwen3-1.7B/a0/social_sciences.json": {
+      "sha256": "8bc47cfdb1c2c7515521cdf357be5ed0250b387b89de14272e1ad122bbe13d7e",
+      "bytes": 8468
+    },
+    "training/Qwen--Qwen3-1.7B/a1/education.json": {
+      "sha256": "c8676c37d3018f1a3f0ce5538c0da95bb1e42a23b977e15198e7c3f3987f57fa",
+      "bytes": 13698
+    },
+    "training/Qwen--Qwen3-1.7B/a1/finance.json": {
+      "sha256": "e684117d16d1103f3f89a4feb4a477f5c12418da0b9002bfba0c3b72e1a9ab15",
+      "bytes": 22425
+    },
+    "training/Qwen--Qwen3-1.7B/a1/law.json": {
+      "sha256": "c9d3f518c0a0c5c3e42fcd75915232adafbe58574c0125f47f896a17594c7720",
+      "bytes": 18039
+    },
+    "training/Qwen--Qwen3-1.7B/a1/medicine.json": {
+      "sha256": "8c20a7157acc103534a955c5dd5b0f3e38654af21111e2714276f325fdf226bf",
+      "bytes": 33525
+    },
+    "training/Qwen--Qwen3-1.7B/a1/natural_sciences.json": {
+      "sha256": "345ce2006f53bd2e211b24ddb4a07ce1e7208bb4e649e0f11317adcf013014e7",
+      "bytes": 13635
+    },
+    "training/Qwen--Qwen3-1.7B/a1/social_sciences.json": {
+      "sha256": "07955fa0db6eaa45eef5f2d7e17d07397eac5cc4f44cec0290e621a4d267430a",
+      "bytes": 24628
+    },
+    "training/Qwen--Qwen3-1.7B/a3/education.json": {
+      "sha256": "7678c85cb6784e19e3a37c7c9bcce1833953c4d93ac71b68e11b314f32dac731",
+      "bytes": 14112
+    },
+    "training/Qwen--Qwen3-1.7B/a3/finance.json": {
+      "sha256": "f413612e5249ae166111d5f17faa2bd93a0af814fa1d0a2a49950f5ce7c349b2",
+      "bytes": 34392
+    },
+    "training/Qwen--Qwen3-1.7B/a3/law.json": {
+      "sha256": "5df470b227564c80d61d1f28ceb9854917d3ca00d691b89aa4a182035d72ab2b",
+      "bytes": 20824
+    },
+    "training/Qwen--Qwen3-1.7B/a3/medicine.json": {
+      "sha256": "d48b1cb05855e1be881647bc4f262d390196f836f7f4a3a82eb1934405654308",
+      "bytes": 29865
+    },
+    "training/Qwen--Qwen3-1.7B/a3/natural_sciences.json": {
+      "sha256": "6632dfb3b716cbddb7241d81bac8e58aeb44768e1acc182d706fe469690b5f6d",
+      "bytes": 19422
+    },
+    "training/Qwen--Qwen3-1.7B/a3/social_sciences.json": {
+      "sha256": "2670fe143189d134ec2545c0e06804905158c79387abf56ecfb4998b4f81b2c8",
+      "bytes": 28393
+    }
+  }
+}

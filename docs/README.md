@@ -10,6 +10,9 @@ The current line of work. Start with the results.
   the readings fixed in advance.
 - [Phase 2 addendum](searchtome-v1-phase2-addendum.md) (frozen): the per-book
   training recipe, declared deviations, the development log and the test plan.
+- [Phase 3 addendum](searchtome-v1-phase3-addendum.md) (frozen): does fusing STAIR
+  with content retrieval beat retrieval without it? Plan, development results and
+  the test criteria.
 - [Dataset card](../datasets/searchtome-v1/README.md) and
   [configuration](../configs/searchtome-v1.json).
 - [Artifacts](benchmarks/searchtome-v1/README.md): per-question rows of every test

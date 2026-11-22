@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Freeze SearchTome v1 phase 3 before any fused test score: reciprocal rank
+  fusion of the published E5, STAIR and BM25 rankings, with the selection rules,
+  the development results and the test criteria in the
+  [phase 3 addendum](docs/searchtome-v1-phase3-addendum.md). On development the
+  selected hybrid reaches Recall@1 0.774 against 0.718 for E5 alone. The runner
+  refuses the test unless the frozen plan equals the development selection.
+
 - Return to STAIR's own task on SearchTome v1: section retrieval from the table of
   contents, six books, 6,005 test questions. Add BM25, E5, engine and zero-shot
   baselines, per-book LoRA training following the released STAIR settings, and a

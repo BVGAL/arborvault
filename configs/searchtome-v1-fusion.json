@@ -1,0 +1,65 @@
+{
+  "id": "searchtome-v1-fusion",
+  "status": "FROZEN 2026-11-22: committed before any fused test scoring; development results are in docs/searchtome-v1-phase3-addendum.md",
+  "base": {
+    "protocol": "docs/searchtome-v1-protocol.md",
+    "artifacts": "docs/benchmarks/searchtome-v1",
+    "manifest_sha256": "6864ffa61421c7f6f81cc1e01bfaeb59be8203434b1a0cac0f4c04ce2ad18dcf"
+  },
+  "components": {
+    "e5": "e5_content",
+    "stair": "stair_lora_constrained__Qwen--Qwen3-1.7B__a3",
+    "bm25": "bm25_content"
+  },
+  "method": {
+    "name": "reciprocal rank fusion",
+    "score": "sum over the fused components of 1 / (k + rank), rank starting at 1, exact arithmetic",
+    "input": "the ten highest-ranked leaves each component published per question; a leaf absent from a list adds nothing",
+    "pairing": "component rows are paired by question id; the components must hold the same questions with the same gold leaf",
+    "weights": "equal",
+    "ties": "the leaf placed higher by the first-listed component wins, then the next component, then the lower leaf index; a component places a leaf it did not list below every leaf it listed, and decides nothing between two leaves it did not list",
+    "component_order": "by development Recall@1 of the component, fixed before any fused score: e5 0.718, stair 0.694, bm25 0.627",
+    "output": "the ten highest fused leaves"
+  },
+  "combinations": {
+    "rrf_e5_bm25": ["e5", "bm25"],
+    "rrf_stair_bm25": ["stair", "bm25"],
+    "rrf_e5_stair": ["e5", "stair"],
+    "rrf_e5_stair_bm25": ["e5", "stair", "bm25"]
+  },
+  "control": "rrf_e5_bm25",
+  "pair": "rrf_e5_stair",
+  "k_grid": [1, 5, 20, 60],
+  "selection": {
+    "k": "for each combination, the k with the highest development macro Recall@1; ties go to the larger k",
+    "reference": "the system without STAIR that has the highest development macro Recall@1 among e5_content, bm25_content and rrf_e5_bm25 at its selected k; ties go to the system with fewer components",
+    "candidate": "the combination with STAIR that has the highest development macro Recall@1 at its selected k among rrf_stair_bm25, rrf_e5_stair and rrf_e5_stair_bm25; ties go to the combination with fewer components"
+  },
+  "primary_metric": "recall@1 macro",
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 42,
+    "unit": "gold section within each book",
+    "stratified_by": "book",
+    "interval": "95% percentile interval as computed by arborvault.searchtome.paired_bootstrap; above zero means the unrounded lower bound is strictly greater than zero"
+  },
+  "criteria": {
+    "development_gate": "the fused test is scored only if candidate minus reference in macro Recall@1 on development has a 95% paired bootstrap interval above zero",
+    "primary": "a hybrid with STAIR is better than the reference if candidate minus reference in macro Recall@1 on test has a 95% paired bootstrap interval above zero",
+    "secondary_control": "it is also better than the standard hybrid without STAIR if candidate minus rrf_e5_bm25 at its selected k in macro Recall@1 on test has a 95% paired bootstrap interval above zero",
+    "secondary": "every selected combination against e5_content, bm25_content, the control and the pair; Recall@3, nDCG@3 and MRR@10; per-book values",
+    "reading": "an interval that includes zero is reported as not shown; whatever the test shows is reported; nothing is changed, added or rerun after the first fused test score"
+  },
+  "test_systems": "the four combinations at their selected k, each scored once, next to the three published components",
+  "test_plan": {
+    "selected_k": {
+      "rrf_e5_bm25": 1,
+      "rrf_stair_bm25": 1,
+      "rrf_e5_stair": 5,
+      "rrf_e5_stair_bm25": 1
+    },
+    "reference": "e5_content",
+    "candidate": "rrf_e5_stair_bm25"
+  },
+  "maximum_new_cloud_spend_usd": 0
+}

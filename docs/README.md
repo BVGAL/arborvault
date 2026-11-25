@@ -6,17 +6,20 @@ The current line of work. Start with the results.
 
 - [SearchTome v1 results](searchtome-v1-results.md): the frozen test, per-book
   values, cost and limits.
+- [Fusion results](searchtome-v1-fusion-results.md): the hybrid of dense retrieval,
+  the STAIR selector and BM25 against retrieval without STAIR.
 - [Protocol](searchtome-v1-protocol.md) (frozen): task, data, baselines, metrics and
   the readings fixed in advance.
 - [Phase 2 addendum](searchtome-v1-phase2-addendum.md) (frozen): the per-book
   training recipe, declared deviations, the development log and the test plan.
-- [Phase 3 addendum](searchtome-v1-phase3-addendum.md) (frozen): does fusing STAIR
-  with content retrieval beat retrieval without it? Plan, development results and
-  the test criteria.
+- [Phase 3 addendum](searchtome-v1-phase3-addendum.md) (frozen): the fusion plan,
+  its development results and the test criteria.
 - [Dataset card](../datasets/searchtome-v1/README.md) and
   [configuration](../configs/searchtome-v1.json).
-- [Artifacts](benchmarks/searchtome-v1/README.md): per-question rows of every test
-  and development run, training logs, hash manifest and verifier.
+- Artifacts, each with a hash manifest and a verifier:
+  [STAIR and baselines](benchmarks/searchtome-v1/README.md) (per-question rows of
+  every run, training logs) and [fusion](benchmarks/searchtome-v1-fusion/README.md)
+  (fused rows of both splits).
 
 ## Engine: document store and HTTP API
 
@@ -57,4 +60,5 @@ if they move or change.
 
 [`benchmarks/`](benchmarks/) holds the per-question results, model and data
 manifests and reproduction guides published with each experiment, including
-[SearchTome v1](benchmarks/searchtome-v1/README.md).
+[SearchTome v1](benchmarks/searchtome-v1/README.md) and its
+[fusion](benchmarks/searchtome-v1-fusion/README.md).

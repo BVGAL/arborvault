@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Score the frozen SearchTome v1 fusion plan once on test. The hybrid of E5, the
+  STAIR selector and BM25 reaches macro Recall@1 0.790 against 0.722 for E5
+  (+0.069 [+0.047, +0.086]) and 0.724 for the E5 plus BM25 hybrid
+  (+0.066 [+0.049, +0.082]): both pre-declared criteria are met. Alone the
+  selector remains level with E5 at rank 1 and behind at rank 3; questions are
+  synthetic. See the [fusion results](docs/searchtome-v1-fusion-results.md).
+- Publish the fused rows of both splits with a hash manifest in
+  [`docs/benchmarks/searchtome-v1-fusion/`](docs/benchmarks/searchtome-v1-fusion/README.md),
+  with `scripts/verify_searchtome_fusion.py` and a test that recompute them from
+  the phase 2 rows.
+
 - Freeze SearchTome v1 phase 3 before any fused test score: reciprocal rank
   fusion of the published E5, STAIR and BM25 rankings, with the selection rules,
   the development results and the test criteria in the

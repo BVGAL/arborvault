@@ -1,0 +1,60 @@
+{
+  "id": "searchtome-v1-fusion",
+  "freeze_commit": "9b848b0ccb1c17a9082fd122dcbb48611261ef73",
+  "config_sha256": "0d0386dad293107b20862408e35630c4f5549594d4e159de54bbaf2f0a409832",
+  "base_manifest_sha256": "6864ffa61421c7f6f81cc1e01bfaeb59be8203434b1a0cac0f4c04ce2ad18dcf",
+  "freeze_published": {
+    "host": "github.com",
+    "ci_run_id": 45045335065,
+    "ci_run_created_at": "2026-11-22T16:42:31Z",
+    "note": "the CI run that the push of the freeze commit triggered; its creation time is the host's"
+  },
+  "test_scored": {
+    "started": "2026-11-22T16:42:45Z",
+    "finished": "2026-11-22T16:43:47Z",
+    "note": "local clock of the machine that ran the test, not attested by the host"
+  },
+  "note": "Rows hold question ids, gold and fused leaf indexes and metrics. They are functions of the phase 2 rows and of the frozen configuration; scripts/verify_searchtome_fusion.py recomputes them.",
+  "files": {
+    "dev/rrf_e5_bm25__k1.jsonl": {
+      "sha256": "7a305cf5de9e5570f31d608942aa6432cc726a1fadca4dbc1fdd04e73182be40",
+      "bytes": 241469
+    },
+    "dev/rrf_e5_stair__k5.jsonl": {
+      "sha256": "89547491301659ce474bb397b6ee6a06608e5edf9dd470ae24acc6256aa0ee55",
+      "bytes": 241342
+    },
+    "dev/rrf_e5_stair_bm25__k1.jsonl": {
+      "sha256": "1e6768be259b2cf99175eb724daf6b6cf122a0319b28a1c581d9ffc05006f891",
+      "bytes": 241003
+    },
+    "dev/rrf_stair_bm25__k1.jsonl": {
+      "sha256": "f8afa24a22245e989290a860c1a7d80e3a8402dc6833cb29f481f757e63417b3",
+      "bytes": 241433
+    },
+    "dev/summary.json": {
+      "sha256": "501a997d4ddbbe2f5a44802d3cf80e207bc621437d4d69d275790102ea16b796",
+      "bytes": 35408
+    },
+    "test/rrf_e5_bm25__k1.jsonl": {
+      "sha256": "706c57f6e613c4cb038912e58705967d8423afb1cf5778d7b0c69404cde7fc1f",
+      "bytes": 1383016
+    },
+    "test/rrf_e5_stair__k5.jsonl": {
+      "sha256": "2fd0840b5967352cbd53bbb23ae1f37dee4469ad9db2cfa296b22bbf0f4a59d2",
+      "bytes": 1381467
+    },
+    "test/rrf_e5_stair_bm25__k1.jsonl": {
+      "sha256": "755c7931fc94b06353cdfed36d19976c91f58c485802339be11b004e8fc987a5",
+      "bytes": 1379582
+    },
+    "test/rrf_stair_bm25__k1.jsonl": {
+      "sha256": "3c2751287d17448ef40bbe1f1c8d455498256d1c05e47a0152b1d1976c23ee3a",
+      "bytes": 1382498
+    },
+    "test/summary.json": {
+      "sha256": "05255f68f4101c995fcddbb01f7e70c50f62797533e0d302bc5690e778d8c05e",
+      "bytes": 31521
+    }
+  }
+}

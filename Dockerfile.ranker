@@ -6,7 +6,7 @@ COPY src ./src
 RUN pip install --no-cache-dir --upgrade 'pip>=26.3,<27' \
     && pip install --no-cache-dir -c constraints.txt '.[ranker]' \
     && useradd --create-home --uid 10001 arborvault \
-    && mkdir /models && chown 10001 /models
+    && mkdir /models /adapters && chown 10001 /models /adapters
 USER 10001
 EXPOSE 8002
 CMD ["uvicorn", "arborvault.ranker_api:app", "--host", "0.0.0.0", "--port", "8002", "--no-access-log"]

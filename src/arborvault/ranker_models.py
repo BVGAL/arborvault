@@ -70,6 +70,11 @@ def default_pipeline():
         if os.getenv(name)
     }
     use_reader = os.getenv("RANKER_READER", "on") != "off"
+    proposers = []
+    if os.getenv("RANKER_ADAPTERS"):  # documents prepared with arborvault-prepare
+        from .stair_selector import ChatScorer, StairProposer
+
+        proposers.append(StairProposer(os.environ["RANKER_ADAPTERS"], ChatScorer(device=device)))
     return Pipeline(
-        DenseEmbedder(dense, device), PairReader(reader, device) if use_reader else None
+        DenseEmbedder(dense, device), PairReader(reader, device) if use_reader else None, proposers
     )

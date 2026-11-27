@@ -145,8 +145,48 @@ docker compose --profile ranker up --build -d
   Without `RANKER_URL` it answers 501.
 - Hits use `method: "ranker"`; their score is the reader's score, not comparable
   with the scores of `/query`.
-- A per-document STAIR selector can join as one more proposer of sections; that
-  part is not wired yet. The container image has not been exercised in CI.
+- The trace names the sources that proposed sections, for example
+  `"sources": ["dense", "bm25"]`.
+- The container image has not been exercised in CI.
+
+### Per-document STAIR selector
+
+A document can also get its own STAIR selector: a small language model
+(`Qwen/Qwen3-1.7B`) fine-tuned on that one document, which reads the question and
+the table of contents and names a section. For a prepared document it joins dense
+retrieval and BM25 as a third source (`"sources": ["dense", "stair", "bm25"]`);
+every other document is ranked as before.
+
+```sh
+export ARBORVAULT_API_KEY=...   # a credential that can read the document
+docker compose --profile ranker run --rm -e ARBORVAULT_API_KEY ranker   arborvault-prepare --engine http://api:8000 --namespace demo --document <id>
+```
+
+The command reads the sections from the engine
+(`GET /v1/namespaces/{namespace}/documents/{document_id}/sections`), writes training
+questions from their text, trains a LoRA adapter and stores it in the adapters
+volume under the key of that document version. The ranker uses it from the next
+question on.
+
+What it is worth, on SearchTome v1 development questions (not a test result):
+
+- With the reader on, nothing measurable: 0.875 with the selector among the sources,
+  0.874 without. With the reader off (`RANKER_READER=off`) the fused ranking rises
+  from 0.777 to 0.804. Both pairs use selectors trained on the benchmark's own
+  training questions.
+- The command has no such questions and writes its own from the text. That path was
+  run on one book (34 sections, 94 questions): the selector alone put the right
+  section first for 0.72 of the questions, against 0.83 for the benchmark-trained
+  one; fused without the reader 0.88, against 0.85 without the selector; with the
+  reader 0.97 either way. One book does not separate these numbers.
+- On an 8 GB laptop GPU, preparing that book took 29 minutes (`--token-budget 1000`)
+  and the selector adds 0.7 seconds per question.
+
+- A new version of the document is a new key: it is ranked without the selector
+  until the command runs again.
+- The table of contents must fit the model's training window (2,048 tokens with the
+  question; the longest SearchTome book, 121 sections, uses about 1,500).
+- Training needs a CUDA GPU and should not share it with a ranker that is answering.
 
 ## Development and evaluation
 

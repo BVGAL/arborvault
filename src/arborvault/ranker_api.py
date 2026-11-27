@@ -67,7 +67,7 @@ def create_ranker_app(pipeline=None, token=None, capacity=None):
     def put_index(key: str, body: IndexBody, authorization: str = Header(default="")):
         check(key, authorization)
         with lock:  # one model, one request at a time
-            indexes[key] = app.state.pipeline.index([s.model_dump() for s in body.sections])
+            indexes[key] = app.state.pipeline.index([s.model_dump() for s in body.sections], key)
             indexes.move_to_end(key)
             while len(indexes) > limit:
                 indexes.popitem(last=False)
@@ -79,8 +79,11 @@ def create_ranker_app(pipeline=None, token=None, capacity=None):
             if key not in indexes:
                 raise HTTPException(404, "Unknown index")
             indexes.move_to_end(key)
-            results = app.state.pipeline.rank(indexes[key], body.query, body.k)
-        return {"results": [{"id": identity, "score": score} for identity, score in results]}
+            results, sources = app.state.pipeline.rank_detail(indexes[key], body.query, body.k)
+        return {
+            "results": [{"id": identity, "score": score} for identity, score in results],
+            "sources": sources,
+        }
 
     return app
 

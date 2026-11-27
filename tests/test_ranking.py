@@ -129,6 +129,7 @@ def test_the_engine_ranks_the_sections_of_one_document_through_the_service(servi
         assert first["method"] == "ranker" and first["document_id"] == document
         assert first["citation"]["source_key"] == "guide"
         assert body["fallback_used"] is False and body["trace"][0]["ranker"] is True
+        assert body["trace"][0]["sources"] == ["dense", "bm25"]
         assert service.get("/healthz").json()["indexes"] == 1
         # A new revision is a new index: the old one is never asked again.
         client.post(
@@ -168,7 +169,7 @@ def test_without_a_ranker_the_endpoint_says_so_and_a_failing_ranker_falls_back()
 
     class Confused:
         def rank(self, key, query, k, sections):
-            return [("not-a-node-of-this-document", 1.0)]
+            return [("not-a-node-of-this-document", 1.0)], ["dense"]
 
     with engine(Confused()) as client:
         document = upload(client)

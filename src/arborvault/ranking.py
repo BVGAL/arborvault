@@ -36,6 +36,7 @@ class Index:
     dense: object  # whatever the embedder returned for the passages
     bm25: BM25
     by_section: dict = field(default_factory=dict)
+    key: str = ""  # names the document version; proposers find their own data by it
 
 
 class Pipeline:
@@ -43,7 +44,9 @@ class Pipeline:
 
     ``embedder`` has ``encode_documents(passages)`` and ``scores(handle, query)`` (one
     score per passage). ``reader`` has ``score(pairs)`` for (question, text) pairs, or
-    is None. ``proposers`` are callables ``(index, query) -> section positions``.
+    is None. ``proposers`` are callables ``(index, query) -> section positions`` with
+    an optional ``name``; one that has nothing to say about a document returns no
+    positions.
     """
 
     def __init__(
@@ -52,7 +55,7 @@ class Pipeline:
         self.embedder, self.reader, self.proposers = embedder, reader, tuple(proposers)
         self.chunk_words, self.stride_words, self.pool = chunk_words, stride_words, pool
 
-    def index(self, sections):
+    def index(self, sections, key=""):
         sections = [s if isinstance(s, Section) else Section(**s) for s in sections]
         if not sections:
             raise ValueError("A document needs at least one section with text")
@@ -68,22 +71,30 @@ class Pipeline:
             dense=self.embedder.encode_documents(passages),
             bm25=BM25([s.title + "\n" + s.content for s in sections]),
             by_section=by_section,
+            key=key,
         )
 
     def proposals(self, index, query):
-        """Ranked section positions from every first-stage source."""
+        """Ranked section positions of every first-stage source that has some, by name."""
         best = [float("-inf")] * len(index.sections)
         for position, score in zip(
             index.owner, self.embedder.scores(index.dense, query), strict=True
         ):
             best[position] = max(best[position], score)
-        lists = [ranking(best), ranking(index.bm25.scores(query))]
-        lists += [list(propose(index, query)) for propose in self.proposers]
-        return [ranked[: self.pool] for ranked in lists]
+        lists = {"dense": ranking(best)}
+        for propose in self.proposers:
+            lists[getattr(propose, "name", "extra")] = list(propose(index, query))
+        lists["bm25"] = ranking(index.bm25.scores(query))
+        return {name: ranked[: self.pool] for name, ranked in lists.items() if ranked}
 
     def rank(self, index, query, k):
         """The k best sections as (section id, score), best first."""
-        lists = self.proposals(index, query)
+        return self.rank_detail(index, query, k)[0]
+
+    def rank_detail(self, index, query, k):
+        """``rank`` plus the names of the sources that proposed sections."""
+        named = self.proposals(index, query)
+        lists = list(named.values())
         if self.reader is None:
             order = reciprocal_rank_fusion(lists, 1)
             scores = {position: 1.0 / (1 + place) for place, position in enumerate(order)}
@@ -95,4 +106,5 @@ class Pipeline:
                 position: max(next(values) for _ in index.by_section[position]) for position in pool
             }
             order = rerank_order(pool, scores)
-        return [(index.sections[position].id, float(scores[position])) for position in order[:k]]
+        results = [(index.sections[position].id, float(scores[position])) for position in order[:k]]
+        return results, list(named)

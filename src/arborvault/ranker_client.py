@@ -11,7 +11,10 @@ class HttpRanker:
         self.client = client or httpx.Client(timeout=timeout)
 
     def rank(self, key, query, k, sections):
-        """The k best sections as (section id, score). ``sections`` is called if needed."""
+        """The k best sections as (section id, score), and the sources that proposed them.
+
+        ``sections`` is called only if the service does not hold the index yet.
+        """
         headers = {"Authorization": "Bearer " + self.token} if self.token else {}
         address = f"{self.url}/v1/indexes/{key}"
         response = self.client.post(
@@ -25,4 +28,6 @@ class HttpRanker:
                 address + "/rank", json={"query": query, "k": k}, headers=headers
             )
         response.raise_for_status()
-        return [(item["id"], float(item["score"])) for item in response.json()["results"]]
+        body = response.json()
+        results = [(item["id"], float(item["score"])) for item in body["results"]]
+        return results, [str(name) for name in body.get("sources", [])]

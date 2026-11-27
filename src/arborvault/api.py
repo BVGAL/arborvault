@@ -42,6 +42,12 @@ class DocumentQueryRequest(BaseModel):
     k: int = Field(default=5, ge=1, le=20)
 
 
+class SectionsResponse(BaseModel):
+    index: str
+    title: str
+    sections: list[dict]
+
+
 class IngestResponse(BaseModel):
     document: Document
     changed: bool
@@ -422,15 +428,8 @@ def create_app(
             "abstained": not hits,
         }
 
-    @app.post(
-        "/v1/namespaces/{namespace}/documents/{document_id}/query", response_model=QueryResponse
-    )
-    def query_document(
-        document_id: UUID, body: DocumentQueryRequest, request: Request, context=Depends(scope)
-    ):
-        """Rank the sections of one document with the configured section ranker."""
-        if request.app.state.ranker is None:
-            raise HTTPException(501, "No section ranker is configured")
+    def ranker_view(context, document_id):
+        """One document version as the ranker sees it: document, sections by id, index key."""
         rows, cursor = [], -1
         while True:
             page = context.store.nodes(*context, str(document_id), None, 2000, cursor)
@@ -442,6 +441,36 @@ def create_app(
             raise HTTPException(404, "Document not found")
         document = rows[0][0]
         nodes = {n.id: n for _, n in rows if n.content.strip()}
+        tenant, namespace = context
+        identity = "\n".join(
+            (tenant, namespace, document.id, str(document.revision), document.digest)
+        )
+        return document, nodes, hashlib.sha256(identity.encode()).hexdigest()
+
+    def ranker_sections(nodes):
+        return [
+            {"id": n.id, "title": " > ".join(n.path), "content": n.content} for n in nodes.values()
+        ]
+
+    @app.get(
+        "/v1/namespaces/{namespace}/documents/{document_id}/sections",
+        response_model=SectionsResponse,
+    )
+    def sections(document_id: UUID, context=Depends(scope)):
+        """What the section ranker is sent for this document; arborvault-prepare reads it."""
+        document, nodes, key = ranker_view(context, document_id)
+        return {"index": key, "title": document.title, "sections": ranker_sections(nodes)}
+
+    @app.post(
+        "/v1/namespaces/{namespace}/documents/{document_id}/query", response_model=QueryResponse
+    )
+    def query_document(
+        document_id: UUID, body: DocumentQueryRequest, request: Request, context=Depends(scope)
+    ):
+        """Rank the sections of one document with the configured section ranker."""
+        if request.app.state.ranker is None:
+            raise HTTPException(501, "No section ranker is configured")
+        document, nodes, key = ranker_view(context, document_id)
         if not nodes:
             return {
                 "hits": [],
@@ -450,21 +479,11 @@ def create_app(
                 "fallback_reason": None,
                 "abstained": True,
             }
-
-        def sections():
-            return [
-                {"id": n.id, "title": " > ".join(n.path), "content": n.content}
-                for n in nodes.values()
-            ]
-
-        tenant, namespace = context
-        identity = "\n".join(
-            (tenant, namespace, document.id, str(document.revision), document.digest)
-        )
-        key = hashlib.sha256(identity.encode()).hexdigest()
-        reason, method = None, "ranker"
+        reason, method, sources = None, "ranker", []
         try:
-            ranked = request.app.state.ranker.rank(key, body.query, body.k, sections)
+            ranked, sources = request.app.state.ranker.rank(
+                key, body.query, body.k, lambda: ranker_sections(nodes)
+            )
             ranked = [(nodes[identity], score) for identity, score in ranked]
         except (httpx.HTTPError, ValueError, KeyError, TypeError):
             # The ranker is optional equipment: without it, answer with keyword search.
@@ -472,10 +491,10 @@ def create_app(
             index = BM25([" ".join(n.path) + "\n" + n.content for n in ordered])
             scores = index.scores(body.query)
             ranked = [(ordered[i], scores[i]) for i in ranking(scores)[: body.k] if scores[i] > 0]
-            reason, method = "ranker_error", "lexical"
+            reason, method, sources = "ranker_error", "lexical", ["bm25"]
         return {
             "hits": [hit(document, node, score, method) for node, score in ranked[: body.k]],
-            "trace": [{"sections": len(nodes), "ranker": method == "ranker"}],
+            "trace": [{"sections": len(nodes), "ranker": method == "ranker", "sources": sources}],
             "fallback_used": reason is not None,
             "fallback_reason": reason,
             "abstained": not ranked,

@@ -105,7 +105,8 @@ services:
       RANKER_TOKEN: ${RANKER_TOKEN:-}
       RANKER_READER: ${RANKER_READER:-on}
       RANKER_INDEXES: ${RANKER_INDEXES:-8}
-    volumes: ["ranker-models:/models"]
+      RANKER_ADAPTERS: /adapters
+    volumes: ["ranker-models:/models", "ranker-adapters:/adapters"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 8g
@@ -120,6 +121,7 @@ services:
 volumes:
   pgdata:
   ranker-models:
+  ranker-adapters:
 networks:
   database:
     internal: true

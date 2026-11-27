@@ -7,9 +7,22 @@
 contents.**
 
 ArborVault is an open, independent implementation of
-[STAIR](https://arxiv.org/abs/2609.03874v2): a small language model learns to name
-the table-of-contents entry that answers a question. Here it is measured against
-standard retrieval, and it makes retrieval better.
+[STAIR](https://arxiv.org/abs/2609.03874v2), measured against standard retrieval.
+
+## The idea
+
+Before a question can be answered from a long document, the right part of the
+document has to be found. The usual tools compare the question with the text:
+keyword search (BM25) matches words, dense retrieval (E5 and similar models)
+matches meaning.
+
+STAIR works the way a person uses a textbook: it looks at the table of contents and
+picks the section. For each book, a small language model is trained to read the
+list of section titles and a question, and to name the section that holds the
+answer. When it answers, it never reads the text of the book.
+
+This repository implements that method, tests it on a public benchmark against
+keyword and dense retrieval, and measures what it adds when the three are combined.
 
 ## The result
 
@@ -21,14 +34,6 @@ standard retrieval, and it makes retrieval better.
 Adding STAIR to a standard hybrid of dense and keyword retrieval puts the right
 section first for **79.0%** of the questions instead of 72.4%, averaged over six
 books: **+6.6 points** (95% interval +4.9 to +8.2).
-
-| System | Right section first |
-|---|---:|
-| **STAIR + E5 + BM25** (hybrid with STAIR) | **0.790** |
-| E5 + BM25 (hybrid without STAIR) | 0.724 |
-| E5 (dense retrieval) | 0.722 |
-| **STAIR alone** (reads only the table of contents) | **0.707** |
-| BM25 (keyword search) | 0.609 |
 
 On its own, a selector that never reads the text of the book beats keyword search by
 9.8 points and is level with dense retrieval at the first position. Combined with

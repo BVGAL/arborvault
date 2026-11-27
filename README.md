@@ -1,6 +1,7 @@
 # ArborVault
 
-[Automated checks](.github/workflows/ci.yml)
+[![Tests](https://github.com/BVGAL/arborvault/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BVGAL/arborvault/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **Find the section of a book that answers a question by reading its table of
 contents.**

@@ -1,0 +1,5 @@
+# Gives the ranker an NVIDIA GPU (needs the NVIDIA container toolkit):
+#   docker compose -f compose.yaml -f compose.gpu.yaml --profile ranker up --build -d
+services:
+  ranker:
+    gpus: all

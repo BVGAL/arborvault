@@ -132,6 +132,8 @@ needs a GPU to answer in seconds.
 
 ```sh
 docker compose --profile ranker up --build -d
+# with an NVIDIA GPU:
+docker compose -f compose.yaml -f compose.gpu.yaml --profile ranker up --build -d
 # in .env: RANKER_URL=http://ranker:8002 and a random RANKER_TOKEN, then restart the API
 ```
 
@@ -147,7 +149,10 @@ docker compose --profile ranker up --build -d
   with the scores of `/query`.
 - The trace names the sources that proposed sections, for example
   `"sources": ["dense", "bm25"]`.
-- The container image has not been exercised in CI.
+- The image is about 9 GB and downloads its models on first start (2 GB, and 3.5 GB
+  more for the selector's base model). It was built and run by hand on one machine
+  with an 8 GB GPU: about 1 second per question on a 12-section document, 16 seconds
+  without the GPU. It is not exercised in CI.
 
 ### Per-document STAIR selector
 
@@ -159,7 +164,9 @@ every other document is ranked as before.
 
 ```sh
 export ARBORVAULT_API_KEY=...   # a credential that can read the document
-docker compose --profile ranker run --rm -e ARBORVAULT_API_KEY ranker   arborvault-prepare --engine http://api:8000 --namespace demo --document <id>
+docker compose -f compose.yaml -f compose.gpu.yaml --profile ranker run --rm \
+  -e ARBORVAULT_API_KEY ranker \
+  arborvault-prepare --engine http://api:8000 --namespace demo --document <id>
 ```
 
 The command reads the sections from the engine
@@ -186,7 +193,10 @@ What it is worth, on SearchTome v1 development questions (not a test result):
   until the command runs again.
 - The table of contents must fit the model's training window (2,048 tokens with the
   question; the longest SearchTome book, 121 sections, uses about 1,500).
-- Training needs a CUDA GPU and should not share it with a ranker that is answering.
+- After a restart, the first question about a prepared document also loads the
+  selector's base model: about a minute on that machine, then about a second.
+- Training needs a CUDA GPU and should not share it with a ranker that is answering:
+  on a small GPU, `docker compose stop ranker` first and start it again afterwards.
 
 ## Development and evaluation
 

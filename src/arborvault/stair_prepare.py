@@ -158,9 +158,12 @@ def main():
     if bool(args.generator) != bool(args.generator_revision):
         raise SystemExit("--generator and --generator-revision go together")
     import httpx
+    import torch
 
     from .searchtome_models import ChatModel
 
+    if not torch.cuda.is_available():
+        raise SystemExit("Training a selector needs a CUDA GPU and none is visible here")
     with httpx.Client(base_url=args.engine, timeout=120) as client:
         document = fetch_document(
             client, args.namespace, args.document, os.environ["ARBORVAULT_API_KEY"]
@@ -175,14 +178,17 @@ def main():
     if args.discard:
         shutil.rmtree(Path(args.adapters) / (document["index"] + ".partial"), ignore_errors=True)
     print(f"{document['title']}: {len(document['sections'])} sections", flush=True)
-    meta = prepare_document(
-        document,
-        args.adapters,
-        ChatModel,
-        settings=settings,
-        log=lambda line: print(line, flush=True),
-        token_budget=args.token_budget,
-    )
+    try:
+        meta = prepare_document(
+            document,
+            args.adapters,
+            ChatModel,
+            settings=settings,
+            log=lambda line: print(line, flush=True),
+            token_budget=args.token_budget,
+        )
+    except (FileExistsError, ValueError) as error:
+        raise SystemExit(str(error)) from None
     print(
         f"selector ready in {meta['seconds']:.0f}s: {meta['questions']} questions, "
         f"{meta['validation_accuracy']:.3f} of the held-out ones answered exactly",

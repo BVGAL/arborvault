@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Rewrite the README as a presentation of the project and its result, with a chart
+  of the SearchTome v1 test drawn from the published summaries by
+  `scripts/plot_searchtome_results.py`, and shorten the documentation index.
 - Score the frozen SearchTome v1 fusion plan once on test. The hybrid of E5, the
   STAIR selector and BM25 reaches macro Recall@1 0.790 against 0.722 for E5
   (+0.069 [+0.047, +0.086]) and 0.724 for the E5 plus BM25 hybrid

@@ -182,5 +182,5 @@ revisions. Use a gateway with TLS and shared quotas for a multi-instance deploym
 4. Expand independently reviewed routing data and unseen corpora before further Qwen3
    fine-tuning. The first measured adapter is experimental; weights are not hosted on Hugging Face.
 
-The roadmap of the retrieval method itself is in the
-[main README](../../README.md#roadmap-what-better-still-requires).
+The limits of the retrieval method itself are in the
+[main README](../../README.md#limits).

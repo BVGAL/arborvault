@@ -1,64 +1,36 @@
 # Documentation
 
-## STAIR: section retrieval from the table of contents
+## Results
 
-The current line of work. Start with the results.
+- [STAIR against keyword and dense retrieval](searchtome-v1-results.md)
+- [The hybrid: STAIR added to dense and keyword retrieval](searchtome-v1-fusion-results.md)
 
-- [SearchTome v1 results](searchtome-v1-results.md): the frozen test, per-book
-  values, cost and limits.
-- [Fusion results](searchtome-v1-fusion-results.md): the hybrid of dense retrieval,
-  the STAIR selector and BM25 against retrieval without STAIR.
-- [Protocol](searchtome-v1-protocol.md) (frozen): task, data, baselines, metrics and
-  the readings fixed in advance.
-- [Phase 2 addendum](searchtome-v1-phase2-addendum.md) (frozen): the per-book
-  training recipe, declared deviations, the development log and the test plan.
-- [Phase 3 addendum](searchtome-v1-phase3-addendum.md) (frozen): the fusion plan,
-  its development results and the test criteria.
-- [Dataset card](../datasets/searchtome-v1/README.md) and
-  [configuration](../configs/searchtome-v1.json).
-- Artifacts, each with a hash manifest and a verifier:
-  [STAIR and baselines](benchmarks/searchtome-v1/README.md) (per-question rows of
-  every run, training logs) and [fusion](benchmarks/searchtome-v1-fusion/README.md)
-  (fused rows of both splits).
+Both can be recomputed from the published per-question results:
+[STAIR and baselines](benchmarks/searchtome-v1/README.md),
+[hybrid](benchmarks/searchtome-v1-fusion/README.md).
 
-## Engine: document store and HTTP API
+## How the test was fixed in advance
 
-- [Engine overview and reference](engine/README.md): quick start, features, API,
-  optional model routing, development and limits.
-- [Architecture](engine/architecture.md), [operations](engine/operations.md) and
-  [agent integration](engine/agent-integration.md).
-- [Local Qwen3-4B through Ollama](engine/local-ollama.md).
-- Releases: [v0.3.0](engine/releases/v0.3.0.md) with its
-  [upgrade guide](engine/upgrade-v03.md), [v0.2.0](engine/releases/v0.2.0.md) with
-  its [upgrade guide](engine/upgrade-v02.md), and the
-  [v0.1 validation record](engine/validation.md).
+Each document was frozen before its test was scored and has not changed since.
+
+- [Protocol](searchtome-v1-protocol.md): task, data, baselines and metrics.
+- [Training addendum](searchtome-v1-phase2-addendum.md): the per-book training recipe.
+- [Fusion addendum](searchtome-v1-phase3-addendum.md): the hybrid and its criteria.
+- [Dataset card](../datasets/searchtome-v1/README.md) and configurations:
+  [`searchtome-v1.json`](../configs/searchtome-v1.json),
+  [`searchtome-v1-fusion.json`](../configs/searchtome-v1-fusion.json).
+
+## Engine
+
+The document store and HTTP API: [overview and reference](engine/README.md),
+[architecture](engine/architecture.md), [operations](engine/operations.md),
+[agent integration](engine/agent-integration.md),
+[local model through Ollama](engine/local-ollama.md), and the releases
+[v0.3.0](engine/releases/v0.3.0.md) and [v0.2.0](engine/releases/v0.2.0.md).
 
 ## Earlier experiments
 
-Paragraph retrieval, abstention and answer-support verification, measured before the
-project returned to STAIR's task. None promoted a model. The
-[research log](research-log.md) summarizes each one.
-
-| Experiment | Protocol | Results |
-|---|---|---|
-| Support v3 | [protocol](support-v3-protocol.md), [order addendum](support-v3-order-addendum.md) | [results](support-v3-results.md) |
-| Support v2 | [protocol](support-v2-protocol.md) | [results](support-v2-results.md) |
-| Support v1 | [protocol](support-v1-protocol.md) | [results](support-v1-results.md) |
-| Abstention v3 | [protocol](abstention-v3-protocol.md) | [results](abstention-v3-results.md) |
-| Navigation v2 | [protocol](navigation-v2-protocol.md) | [results](navigation-v2-results.md) |
-| Long manuals v1 | [protocol](long-manuals-v1-protocol.md) | [results](long-manuals-v1-results.md) |
-| Cross-encoder CV v1 | [protocol](cross-encoder-cv-v1-protocol.md) | [results](cross-encoder-cv-v1-results.md) |
-| Candidate scoring v1 | [protocol](candidate-scoring-v1-protocol.md) | [results](candidate-scoring-v1-results.md) |
-| Routing v2 | [protocol](routing-v2-experiment.md), [original plan](routing-v2-plan.md), [diagnostic protocol](routing-v2-diagnostic-protocol.md) | [results](routing-v2-results.md), [diagnostics](routing-v2-diagnostics.md) |
-| Routing v1 | [recipe](qwen3-fine-tuning.md), [evaluation workflow](llm-evaluation.md) | [evaluation history](evaluation.md), [error audit](qwen3-error-analysis.md) |
-
-These documents stay at their published paths. Four protocols are pinned by path and
-SHA-256 in the verification manifests under `benchmarks/`, and the verifiers fail
-if they move or change.
-
-## Artifacts
-
-[`benchmarks/`](benchmarks/) holds the per-question results, model and data
-manifests and reproduction guides published with each experiment, including
-[SearchTome v1](benchmarks/searchtome-v1/README.md) and its
-[fusion](benchmarks/searchtome-v1-fusion/README.md).
+Work that came before the STAIR line (paragraph retrieval, abstention, answer
+support) is summarized in the [research log](research-log.md), which links the
+protocols and results. Those files stay at their published paths because verification
+manifests under `benchmarks/` pin some of them by path and hash.

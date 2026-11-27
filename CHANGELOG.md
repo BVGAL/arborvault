@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add an optional section ranker to the engine: a separate service that ranks the
+  sections of one document with dense retrieval, BM25 and a reader model, and can
+  use a per-document STAIR selector prepared with `arborvault-prepare`. Its numbers
+  are development values, not test results. See the
+  [engine guide](docs/engine/README.md#optional-section-ranker).
 - Rewrite the README as a presentation of the project and its result, with a chart
   of the SearchTome v1 test drawn from the published summaries by
   `scripts/plot_searchtome_results.py`, and shorten the documentation index.

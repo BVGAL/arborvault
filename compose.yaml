@@ -74,6 +74,8 @@ services:
       SELECTOR_MAX_OUTPUT_TOKENS: ${SELECTOR_MAX_OUTPUT_TOKENS:-1024}
       SELECTOR_THINK: ${SELECTOR_THINK:-default}
       SELECTOR_NUM_CTX: ${SELECTOR_NUM_CTX:-}
+      RANKER_URL: ${RANKER_URL:-}
+      RANKER_TOKEN: ${RANKER_TOKEN:-}
     volumes: ["./.secrets:/run/arborvault:ro"]
     depends_on:
       migrate:
@@ -87,17 +89,42 @@ services:
     mem_limit: 2g
     cpus: 2
     pids_limit: 64
-    networks: [database, parsing, outbound]
+    networks: [database, parsing, ranking, outbound]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/readyz')"]
       interval: 10s
       timeout: 3s
       retries: 5
+  # Optional: docker compose --profile ranker up. Set RANKER_URL=http://ranker:8002 for the API.
+  ranker:
+    profiles: ["ranker"]
+    build:
+      context: .
+      dockerfile: Dockerfile.ranker
+    environment:
+      RANKER_TOKEN: ${RANKER_TOKEN:-}
+      RANKER_READER: ${RANKER_READER:-on}
+      RANKER_INDEXES: ${RANKER_INDEXES:-8}
+    volumes: ["ranker-models:/models"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 8g
+    pids_limit: 256
+    # outbound is needed once, to download the pinned models into the volume.
+    networks: [ranking, outbound]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/healthz')"]
+      interval: 10s
+      timeout: 3s
+      retries: 60
 volumes:
   pgdata:
+  ranker-models:
 networks:
   database:
     internal: true
   parsing:
+    internal: true
+  ranking:
     internal: true
   outbound:

@@ -1,0 +1,28 @@
+"""How the engine talks to a section ranker: one question, one document version."""
+
+import httpx
+
+
+class HttpRanker:
+    """Client of the ranker service. It sends the sections only when the service asks."""
+
+    def __init__(self, url, token="", timeout=120, client=None):
+        self.url, self.token = url.rstrip("/"), token
+        self.client = client or httpx.Client(timeout=timeout)
+
+    def rank(self, key, query, k, sections):
+        """The k best sections as (section id, score). ``sections`` is called if needed."""
+        headers = {"Authorization": "Bearer " + self.token} if self.token else {}
+        address = f"{self.url}/v1/indexes/{key}"
+        response = self.client.post(
+            address + "/rank", json={"query": query, "k": k}, headers=headers
+        )
+        if response.status_code == 404:
+            self.client.put(
+                address, json={"sections": sections()}, headers=headers
+            ).raise_for_status()
+            response = self.client.post(
+                address + "/rank", json={"query": query, "k": k}, headers=headers
+            )
+        response.raise_for_status()
+        return [(item["id"], float(item["score"])) for item in response.json()["results"]]

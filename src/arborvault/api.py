@@ -9,6 +9,7 @@ from dataclasses import asdict
 from typing import Literal
 from uuid import UUID, uuid4
 
+import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from psycopg.errors import UniqueViolation
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -22,7 +23,9 @@ from .isolated_parser import IsolatedParser, ParserBusy, ParserTimeout, RemotePa
 from .limits import RateLimiter
 from .ollama import OllamaSelector, thinking_value
 from .parsing import MAX_BYTES, build_nodes
+from .ranker_client import HttpRanker
 from .retrieval import ChatSelector, TitleSelector, retrieve
+from .searchtome import BM25, ranking
 from .storage import PostgresStore
 
 
@@ -31,6 +34,12 @@ class QueryRequest(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
     k: int = Field(default=5, ge=1, le=20)
     mode: Literal["auto", "navigation", "lexical"] = "auto"
+
+
+class DocumentQueryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    query: str = Field(min_length=1, max_length=2000)
+    k: int = Field(default=5, ge=1, le=20)
 
 
 class IngestResponse(BaseModel):
@@ -83,7 +92,7 @@ class Hit(BaseModel):
     path: list[str]
     text: str
     score: float
-    method: Literal["navigation", "lexical"]
+    method: Literal["navigation", "lexical", "ranker"]
     citation: Citation
 
 
@@ -95,7 +104,28 @@ class QueryResponse(BaseModel):
     abstained: bool
 
 
-def create_app(store=None, keys=None, selector=None, parser=None, keys_file=None, limiter=None):
+def hit(document, node, score, method):
+    return {
+        "document_id": document.id,
+        "revision": document.revision,
+        "node_id": node.id,
+        "title": node.title,
+        "path": node.path,
+        "text": node.content,
+        "score": score,
+        "method": method,
+        "citation": {
+            "source_key": document.source_key,
+            "source_uri": document.source_uri,
+            "locator": node.locator,
+            "digest": document.digest,
+        },
+    }
+
+
+def create_app(
+    store=None, keys=None, selector=None, parser=None, keys_file=None, limiter=None, ranker=None
+):
     @asynccontextmanager
     async def lifespan(app):
         configured = (
@@ -117,6 +147,11 @@ def create_app(store=None, keys=None, selector=None, parser=None, keys_file=None
         )
         app.state.limiter = limiter or RateLimiter(
             int(os.getenv("RATE_PER_MINUTE", "60")), int(os.getenv("RATE_BURST", "60"))
+        )
+        app.state.ranker = ranker or (
+            HttpRanker(os.environ["RANKER_URL"], os.getenv("RANKER_TOKEN", ""))
+            if os.getenv("RANKER_URL")
+            else None
         )
         app.state.selector = selector or TitleSelector()
         if selector is None and os.getenv("SELECTOR_URL"):
@@ -380,29 +415,70 @@ def create_app(store=None, keys=None, selector=None, parser=None, keys_file=None
             body.mode,
         )
         return {
-            "hits": [
-                {
-                    "document_id": d.id,
-                    "revision": d.revision,
-                    "node_id": n.id,
-                    "title": n.title,
-                    "path": n.path,
-                    "text": n.content,
-                    "score": score,
-                    "method": method,
-                    "citation": {
-                        "source_key": d.source_key,
-                        "source_uri": d.source_uri,
-                        "locator": n.locator,
-                        "digest": d.digest,
-                    },
-                }
-                for d, n, score, method in hits
-            ],
+            "hits": [hit(d, n, score, method) for d, n, score, method in hits],
             "trace": trace,
             "fallback_used": fallback,
             "fallback_reason": reason,
             "abstained": not hits,
+        }
+
+    @app.post(
+        "/v1/namespaces/{namespace}/documents/{document_id}/query", response_model=QueryResponse
+    )
+    def query_document(
+        document_id: UUID, body: DocumentQueryRequest, request: Request, context=Depends(scope)
+    ):
+        """Rank the sections of one document with the configured section ranker."""
+        if request.app.state.ranker is None:
+            raise HTTPException(501, "No section ranker is configured")
+        rows, cursor = [], -1
+        while True:
+            page = context.store.nodes(*context, str(document_id), None, 2000, cursor)
+            rows.extend(page)
+            if len(page) < 2000:
+                break
+            cursor = page[-1][1].ordinal
+        if not rows:
+            raise HTTPException(404, "Document not found")
+        document = rows[0][0]
+        nodes = {n.id: n for _, n in rows if n.content.strip()}
+        if not nodes:
+            return {
+                "hits": [],
+                "trace": [],
+                "fallback_used": False,
+                "fallback_reason": None,
+                "abstained": True,
+            }
+
+        def sections():
+            return [
+                {"id": n.id, "title": " > ".join(n.path), "content": n.content}
+                for n in nodes.values()
+            ]
+
+        tenant, namespace = context
+        identity = "\n".join(
+            (tenant, namespace, document.id, str(document.revision), document.digest)
+        )
+        key = hashlib.sha256(identity.encode()).hexdigest()
+        reason, method = None, "ranker"
+        try:
+            ranked = request.app.state.ranker.rank(key, body.query, body.k, sections)
+            ranked = [(nodes[identity], score) for identity, score in ranked]
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            # The ranker is optional equipment: without it, answer with keyword search.
+            ordered = list(nodes.values())
+            index = BM25([" ".join(n.path) + "\n" + n.content for n in ordered])
+            scores = index.scores(body.query)
+            ranked = [(ordered[i], scores[i]) for i in ranking(scores)[: body.k] if scores[i] > 0]
+            reason, method = "ranker_error", "lexical"
+        return {
+            "hits": [hit(document, node, score, method) for node, score in ranked[: body.k]],
+            "trace": [{"sections": len(nodes), "ranker": method == "ranker"}],
+            "fallback_used": reason is not None,
+            "fallback_reason": reason,
+            "abstained": not ranked,
         }
 
     return app

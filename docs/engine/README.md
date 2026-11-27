@@ -117,6 +117,37 @@ Responses must contain only a JSON array of supplied node IDs. Unknown IDs, inva
 timeouts and request failures trigger lexical fallback in `auto` mode.
 This adapter is not a fine-tuned STAIR model. Use a trusted provider endpoint.
 
+## Optional section ranker
+
+`POST /v1/namespaces/{namespace}/documents/{document_id}/query` with
+`{"query": "...", "k": 5}` ranks the sections of one document. The engine does not
+rank them itself: it asks a separate ranker service, which is off by default.
+
+The service combines dense retrieval (`Qwen/Qwen3-Embedding-0.6B`), BM25 and a reader
+model (`Alibaba-NLP/gte-reranker-modernbert-base`) that reads the question with the
+text of the proposed sections. On SearchTome v1 development questions this pipeline
+puts the right section first for 0.874 of the questions; that is a development
+value, not a test result. It reads about a hundred passages per question, so it
+needs a GPU to answer in seconds.
+
+```sh
+docker compose --profile ranker up --build -d
+# in .env: RANKER_URL=http://ranker:8002 and a random RANKER_TOKEN, then restart the API
+```
+
+- The engine sends the sections of a document version to the ranker the first time
+  it is asked about it; the ranker keeps that index in memory and drops the oldest
+  ones (`RANKER_INDEXES`). An index is derived data and is rebuilt on demand.
+- The ranker holds document text in memory. It sits on an internal network and
+  accepts only requests that carry `RANKER_TOKEN`.
+- If the ranker is unreachable or answers nonsense, the endpoint falls back to
+  keyword search inside the document and says so (`fallback_reason: ranker_error`).
+  Without `RANKER_URL` it answers 501.
+- Hits use `method: "ranker"`; their score is the reader's score, not comparable
+  with the scores of `/query`.
+- A per-document STAIR selector can join as one more proposer of sections; that
+  part is not wired yet. The container image has not been exercised in CI.
+
 ## Development and evaluation
 
 ```sh

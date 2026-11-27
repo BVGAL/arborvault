@@ -1,0 +1,83 @@
+{
+  "id": "searchtome-v1-phase4",
+  "status": "DEVELOPMENT ONLY: nothing here is scored on the test split, and no result of this phase is a claim",
+  "base": {
+    "config": "configs/searchtome-v1.json",
+    "fusion_config": "configs/searchtome-v1-fusion.json",
+    "published_dev_rows": "docs/benchmarks/searchtome-v1/dev",
+    "stair": "stair_lora_constrained__Qwen--Qwen3-1.7B__a3",
+    "bm25": "bm25_content",
+    "e5": "e5_content"
+  },
+  "passages": {
+    "chunk_words": 256,
+    "stride_words": 200,
+    "note": "the passages of e5_content: section title plus each chunk; a leaf scores the maximum over its chunks"
+  },
+  "dense": {
+    "qwen3_embedding_06b": {
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "last",
+      "padding_side": "left",
+      "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:",
+      "document_template": "{title}\n{chunk}",
+      "max_length": 1024
+    },
+    "denseon": {
+      "model": "lightonai/DenseOn",
+      "revision": "cb9947ebccb33862d24e3c7ca2edb25e51acd887",
+      "pooling": "cls",
+      "query_prefix": "query: ",
+      "document_template": "document: {title}\n{chunk}",
+      "max_length": 512
+    }
+  },
+  "rerankers": {
+    "gte_reranker_modernbert_base": {
+      "model": "Alibaba-NLP/gte-reranker-modernbert-base",
+      "revision": "f7481e6055501a30fb19d090657df9ec1f79ab2c",
+      "kind": "pair",
+      "max_length": 1024,
+      "batch": 16
+    },
+    "qwen3_reranker_06b": {
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "kind": "yes_no",
+      "dtype": "bfloat16",
+      "prefix": "<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n",
+      "body": "<Instruct>: {instruction}\n<Query>: {question}\n<Document>: {passage}",
+      "suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query",
+      "max_length": 1024,
+      "batch": 8
+    }
+  },
+  "selection": {
+    "dense": "the dense model with the highest macro Recall@1 as a single system on the train split (4,405 questions), E5-base-v2 included; the STAIR adapters were trained on that split, so STAIR is never scored on it",
+    "pools": "second-stage candidates are the union of the first ten leaves of the selected dense model and of bm25_content (without STAIR), plus those of the STAIR selector (with STAIR)",
+    "fusion": "the phase 3 rule unchanged: reciprocal rank fusion, equal weights, k in 1, 5, 20, 60, components listed by development Recall@1; the reranker enters as one more component",
+    "k_grid": [
+      1,
+      5,
+      20,
+      60
+    ]
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 42
+  },
+  "unseen_books": {
+    "question": "does a selector trained on five books work on the sixth, which it has never seen?",
+    "model": "Qwen/Qwen3-1.7B",
+    "adapter": "a3",
+    "overrides": {
+      "epochs": 3,
+      "eval_interval": 60
+    },
+    "training": "one adapter per held-out book, on the train questions of the other five; a step holds examples of one book; the checkpoint is chosen by exact-match accuracy on held-out train questions of the training books",
+    "evaluation": "stair_lora_constrained on the development questions of the held-out book; compared with the zero-shot prompt, the per-book adapter and the retrieval baselines on the same questions"
+  }
+}

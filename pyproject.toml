@@ -20,6 +20,7 @@ dependencies = [
 dev = ["pytest>=8,<10", "ruff>=0.11,<1", "pip-audit>=2.9,<3", "numpy>=2,<3"]
 eval = ["fastembed>=0.7,<1", "numpy>=2,<3"]
 ocr = ["pypdfium2>=5,<6", "Pillow>=12,<14"]
+ranker = ["torch>=2.6,<3", "transformers>=5,<6"]
 
 [project.scripts]
 arborvault-eval = "arborvault.evaluate:main"

@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 — 2026-11-28
 
+The STAIR line is complete: the method, its test against keyword and dense
+retrieval, the hybrid, and an optional ranker in the engine. See the
+[release notes](docs/engine/releases/v1.0.0.md). No database migration since 0.3.0.
+
+- Measure the selector prepared from a document's own text on a second book and
+  with a larger question writer (Qwen3-8B, 4-bit). Neither changes the picture:
+  development values in the [engine guide](docs/engine/README.md#per-document-stair-selector).
 - Add an optional section ranker to the engine: a separate service that ranks the
   sections of one document with dense retrieval, BM25 and a reader model, and can
   use a per-document STAIR selector prepared with `arborvault-prepare`. Its numbers

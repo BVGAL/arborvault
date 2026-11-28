@@ -1,16 +1,19 @@
 # The ArborVault engine: document store and HTTP API
 
 The engine stores document hierarchies in PostgreSQL and returns source-backed
-sections through a small HTTP API that any agent or RAG pipeline can call. It is
-where a trained table-of-contents selector is meant to run. **It does not run there
-yet**: the default selector matches titles and excerpts lexically, and on the
+sections through a small HTTP API that any agent or RAG pipeline can call. Its
+default retrieval (`/query`) matches titles and excerpts lexically: on the
 SearchTome v1 test the unchanged engine scores Recall@1 0.218 against 0.609 for
-BM25 over section content ([results](../searchtome-v1-results.md)).
+BM25 over section content ([results](../searchtome-v1-results.md)). The methods
+measured in this repository run in an [optional section ranker](#optional-section-ranker),
+a separate service that is off by default; a document can also get its own
+[STAIR selector](#per-document-stair-selector).
 
-**Status: v0.3 research preview; production qualification is still ongoing.** It is not a drop-in Qdrant
-replacement and does not establish that structured retrieval outperforms dense retrieval.
-See [v0.3 release notes](releases/v0.3.0.md), [upgrade instructions](upgrade-v03.md)
-and the historical [v0.1 validation record](validation.md).
+**Status: v1.0. The engine is still a research preview: it has had no production
+security assessment.** It is not a drop-in Qdrant replacement. See the
+[v1.0.0 release notes](releases/v1.0.0.md); coming from 0.3 there is no database
+change. Older records: [v0.3 upgrade instructions](upgrade-v03.md) and the
+historical [v0.1 validation record](validation.md).
 
 ## Quick start
 
@@ -58,6 +61,9 @@ variable syntax, or run `python examples/agent_client.py` after setting the key.
   container without database credentials when using Compose; backup/restore verification.
 - Lazy PostgreSQL beam navigation, optional Ollama/OpenAI-compatible selector, validated node IDs, lexical fallback,
   query trace, source locator, digest and revision with every result.
+- An optional [section ranker](#optional-section-ranker) for one document: dense
+  retrieval, BM25 and a reader model in a separate service, with an optional
+  per-document STAIR selector.
 - A frozen [public-document dataset](../../datasets/public-docs-v1/README.md), PostgreSQL-backed
   comparison, synthetic smoke fixtures, regression tests and PostgreSQL CI.
 - A [routing training dataset](../../datasets/routing-bootstrap-v1/README.md), optional LoRA recipe,
@@ -182,10 +188,15 @@ What it is worth, on SearchTome v1 development questions (not a test result):
   from 0.777 to 0.804. Both pairs use selectors trained on the benchmark's own
   training questions.
 - The command has no such questions and writes its own from the text. That path was
-  run on one book (34 sections, 94 questions): the selector alone put the right
-  section first for 0.72 of the questions, against 0.83 for the benchmark-trained
-  one; fused without the reader 0.88, against 0.85 without the selector; with the
-  reader 0.97 either way. One book does not separate these numbers.
+  run on two books (34 and 8 sections, 94 and 86 questions). The selector alone put
+  the right section first for 0.72 and 0.74 of the questions, against 0.83 and 0.60
+  for the benchmark-trained one; fused without the reader 0.88 and 0.76, against
+  0.85 and 0.73 without the selector. With the reader, measured on the first book
+  only, 0.97 either way. Two books do not separate these numbers.
+- A larger question writer did not help. With `Qwen/Qwen3-8B` loaded in 4 bits
+  (a variant the command does not offer) the selector alone scored 0.76 and 0.65
+  on the same two books: −0.03 on average (95% interval −0.13 to +0.06), at four
+  times the writing time.
 - On an 8 GB laptop GPU, preparing that book took 29 minutes (`--token-budget 1000`)
   and the selector adds 0.7 seconds per question.
 
@@ -259,7 +270,7 @@ revisions. Use a gateway with TLS and shared quotas for a multi-instance deploym
 
 1. Validate on independently reviewed agent workloads and publish retrieval/abstention measurements.
 2. Add durable ingestion jobs, shared resource quotas and broader scale measurements.
-3. Add hybrid dense retrieval only if held-out measurements justify it.
+3. Exercise the section ranker in CI and measure it on questions written by people.
 4. Expand independently reviewed routing data and unseen corpora before further Qwen3
    fine-tuning. The first measured adapter is experimental; weights are not hosted on Hugging Face.
 

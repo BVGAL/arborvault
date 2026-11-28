@@ -1,4 +1,4 @@
-# Operating v0.3
+# Operating v1.0
 
 ## Startup and health
 
@@ -53,7 +53,7 @@ secret-management process. Test recovery regularly; volume persistence alone is 
 
 ## Distribution and updates
 
-Application version is 0.3.0. Compose base images are pinned by digest and dependency
+Application version is 1.0.0. Compose base images are pinned by digest and dependency
 versions constrained in `constraints.txt`; the wheel build backend is pinned too. These
 pins improve repeatability but are not a promise of permanently vulnerability-free images
 or a complete hash-locked supply chain. Refresh pins deliberately, audit and rerun CI.

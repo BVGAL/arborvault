@@ -26,7 +26,8 @@ The document store and HTTP API: [overview and reference](engine/README.md),
 [architecture](engine/architecture.md), [operations](engine/operations.md),
 [agent integration](engine/agent-integration.md),
 [local model through Ollama](engine/local-ollama.md), and the releases
-[v0.3.0](engine/releases/v0.3.0.md) and [v0.2.0](engine/releases/v0.2.0.md).
+[v1.0.0](engine/releases/v1.0.0.md), [v0.3.0](engine/releases/v0.3.0.md) and
+[v0.2.0](engine/releases/v0.2.0.md).
 
 ## Earlier experiments
 

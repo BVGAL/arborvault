@@ -1,6 +1,6 @@
 # Security
 
-ArborVault v0.3 is a research preview, not a completed production security assessment.
+ArborVault v1.0 has had no production security assessment: treat the engine as a research preview.
 Use the supplied Compose topology or equivalent controls. Keep TLS, network admission,
 shared quotas and monitoring at your gateway for any shared deployment.
 
@@ -41,6 +41,14 @@ Source URIs are metadata and are never fetched. The optional model selector send
 titles and excerpts to the configured provider; leave it disabled without authorization.
 Validating model-selected IDs does not guarantee relevant retrieval or prevent every prompt
 injection. Agents must treat returned text as evidence, never tool instructions.
+
+The optional section ranker receives the full text of the sections of a document and
+keeps it in memory. It has no tenant or document permissions of its own: the API
+applies its checks before it calls the ranker, so the ranker must stay on an internal
+network with no published port. It compares requests with `RANKER_TOKEN`; with an empty
+token it accepts any request on that network. It downloads model weights from Hugging
+Face on first start and loads the adapters written by `arborvault-prepare` as model
+weights: let only that command write to the adapters volume.
 
 ## Retention and disclosure
 

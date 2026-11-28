@@ -1,4 +1,4 @@
-# Architecture — v0.3
+# Architecture — v1.0
 
 ```mermaid
 flowchart LR
@@ -14,7 +14,12 @@ flowchart LR
   R --> C[Passages + immutable revision citations]
   C --> A
   M[Administrator migration job] --> DB
+  API -.->|optional: sections of one document + shared token| K[Section ranker service]
 ```
+
+The section ranker is a separate, optional process (`ranker_api.py`). The API sends it
+the sections of one document version and a question; it holds that index in memory,
+never touches the database, and the API falls back to keyword search when it fails.
 
 `domain.py` defines records/store interfaces; `storage.py` implements PostgreSQL; `memory.py`
 is explicitly test-only. `migrate.py` applies numbered SQL migrations atomically with an

@@ -140,14 +140,17 @@ needs a GPU to answer in seconds.
 docker compose --profile ranker up --build -d
 # with an NVIDIA GPU:
 docker compose -f compose.yaml -f compose.gpu.yaml --profile ranker up --build -d
-# in .env: RANKER_URL=http://ranker:8002 and a random RANKER_TOKEN, then restart the API
+# in .env: RANKER_URL=http://ranker:8002, then restart the API
 ```
 
 - The engine sends the sections of a document version to the ranker the first time
   it is asked about it; the ranker keeps that index in memory and drops the oldest
   ones (`RANKER_INDEXES`). An index is derived data and is rebuilt on demand.
 - The ranker holds document text in memory. It sits on an internal network and
-  accepts only requests that carry `RANKER_TOKEN`.
+  accepts only requests that carry `RANKER_TOKEN`, a secret of at least 24 random
+  characters that it shares with the API. `scripts/configure.py` writes one into a
+  new `.env`; add it by hand to an older one. Without it the ranker does not start,
+  and neither does an API that has `RANKER_URL` set.
 - If the ranker is unreachable or answers nonsense, the endpoint falls back to
   keyword search inside the document and says so (`fallback_reason: ranker_error`).
   Without `RANKER_URL` it answers 501.

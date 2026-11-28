@@ -56,6 +56,9 @@ def main():
     if "POSTGRES_PASSWORD" not in values:
         lines.append("POSTGRES_PASSWORD=" + secrets.token_hex(24))
     lines.append("APP_DATABASE_PASSWORD=" + secrets.token_hex(24))
+    if not values.get("RANKER_TOKEN"):  # shared with the optional section ranker
+        lines = [line for line in lines if not line.startswith("RANKER_TOKEN=")]
+        lines.append("RANKER_TOKEN=" + secrets.token_hex(24))
     temporary = path.with_name(".env.new")
     temporary.write_text("\n".join(lines) + "\n", encoding="utf-8")
     temporary.chmod(0o600)

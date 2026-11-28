@@ -3,10 +3,17 @@
 import httpx
 
 
+def shared_token(value):
+    """The secret the engine and the ranker share. Neither starts without one."""
+    if len(value or "") < 24:
+        raise RuntimeError("RANKER_TOKEN must be a random secret of at least 24 characters")
+    return value
+
+
 class HttpRanker:
     """Client of the ranker service. It sends the sections only when the service asks."""
 
-    def __init__(self, url, token="", timeout=120, client=None):
+    def __init__(self, url, token, timeout=120, client=None):
         self.url, self.token = url.rstrip("/"), token
         self.client = client or httpx.Client(timeout=timeout)
 
@@ -15,7 +22,7 @@ class HttpRanker:
 
         ``sections`` is called only if the service does not hold the index yet.
         """
-        headers = {"Authorization": "Bearer " + self.token} if self.token else {}
+        headers = {"Authorization": "Bearer " + self.token}
         address = f"{self.url}/v1/indexes/{key}"
         response = self.client.post(
             address + "/rank", json={"query": query, "k": k}, headers=headers

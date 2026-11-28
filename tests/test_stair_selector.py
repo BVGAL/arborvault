@@ -15,6 +15,7 @@ from arborvault.storage import MemoryStore
 
 KEY_A = "synthetic-test-credential-a-000000"
 KEY_B = "synthetic-test-credential-b-000000"
+TOKEN = "synthetic-ranker-credential-000000"
 KEYS = [
     {"key": KEY_A, "tenant": "a", "namespaces": ["demo"], "permissions": ["read", "write"]},
     {"key": KEY_B, "tenant": "b", "namespaces": ["demo"], "permissions": ["read", "write"]},
@@ -170,9 +171,9 @@ def test_a_prepared_document_gets_stair_proposals_and_other_documents_do_not(tmp
     scorer = Scorer()
     pipeline = Pipeline(WordEmbedder(), proposers=[StairProposer(tmp_path, scorer)], pool=1)
     with (
-        TestClient(create_ranker_app(pipeline, token="secret")) as service,
+        TestClient(create_ranker_app(pipeline, token=TOKEN)) as service,
         TestClient(
-            create_app(MemoryStore(), KEYS, ranker=HttpRanker("http://x", "secret", client=service))
+            create_app(MemoryStore(), KEYS, ranker=HttpRanker("http://x", TOKEN, client=service))
         ) as client,
     ):
         client.headers["Authorization"] = "Bearer " + KEY_A

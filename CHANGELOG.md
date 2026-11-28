@@ -6,6 +6,8 @@ The STAIR line is complete: the method, its test against keyword and dense
 retrieval, the hybrid, and an optional ranker in the engine. See the
 [release notes](docs/engine/releases/v1.0.0.md). No database migration since 0.3.0.
 
+- The section ranker and an API that is configured to use it do not start without
+  `RANKER_TOKEN`, a shared secret of at least 24 characters.
 - Measure the selector prepared from a document's own text on a second book and
   with a larger question writer (Qwen3-8B, 4-bit). Neither changes the picture:
   development values in the [engine guide](docs/engine/README.md#per-document-stair-selector).

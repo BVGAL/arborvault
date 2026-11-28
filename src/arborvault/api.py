@@ -23,7 +23,7 @@ from .isolated_parser import IsolatedParser, ParserBusy, ParserTimeout, RemotePa
 from .limits import RateLimiter
 from .ollama import OllamaSelector, thinking_value
 from .parsing import MAX_BYTES, build_nodes
-from .ranker_client import HttpRanker
+from .ranker_client import HttpRanker, shared_token
 from .retrieval import ChatSelector, TitleSelector, retrieve
 from .searchtome import BM25, ranking
 from .storage import PostgresStore
@@ -155,7 +155,7 @@ def create_app(
             int(os.getenv("RATE_PER_MINUTE", "60")), int(os.getenv("RATE_BURST", "60"))
         )
         app.state.ranker = ranker or (
-            HttpRanker(os.environ["RANKER_URL"], os.getenv("RANKER_TOKEN", ""))
+            HttpRanker(os.environ["RANKER_URL"], shared_token(os.getenv("RANKER_TOKEN")))
             if os.getenv("RANKER_URL")
             else None
         )

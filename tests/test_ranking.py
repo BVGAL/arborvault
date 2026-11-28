@@ -21,6 +21,7 @@ TEXT = (
     b"## Billing\nInvoices are sent every month."
 )
 INDEX = "a" * 64
+TOKEN = "synthetic-ranker-credential-000000"
 
 
 class WordEmbedder:
@@ -80,10 +81,10 @@ def test_without_a_reader_the_proposals_are_fused_and_extra_proposers_count():
 
 
 def test_the_ranker_service_indexes_ranks_evicts_and_checks_its_token():
-    app = create_ranker_app(Pipeline(WordEmbedder()), token="secret", capacity=1)
+    app = create_ranker_app(Pipeline(WordEmbedder()), token=TOKEN, capacity=1)
     with TestClient(app) as client:
         assert client.put(f"/v1/indexes/{INDEX}", json={"sections": SECTIONS}).status_code == 401
-        client.headers["Authorization"] = "Bearer secret"
+        client.headers["Authorization"] = "Bearer " + TOKEN
         body = {"query": "access tokens", "k": 2}
         assert client.post(f"/v1/indexes/{INDEX}/rank", json=body).status_code == 404
         assert client.put(f"/v1/indexes/{INDEX}", json={"sections": SECTIONS}).status_code == 204
@@ -96,9 +97,24 @@ def test_the_ranker_service_indexes_ranks_evicts_and_checks_its_token():
         assert client.get("/healthz").json() == {"status": "ok", "indexes": 1}
 
 
+def test_neither_side_starts_without_the_shared_token(monkeypatch):
+    for token in ("", "secret"):
+        with pytest.raises(RuntimeError, match="RANKER_TOKEN"):
+            with TestClient(create_ranker_app(Pipeline(WordEmbedder()), token=token)):
+                pass
+    monkeypatch.setenv("RANKER_URL", "http://ranker:8002")
+    monkeypatch.delenv("RANKER_TOKEN", raising=False)
+    with pytest.raises(RuntimeError, match="RANKER_TOKEN"):
+        with TestClient(create_app(MemoryStore(), KEYS)):
+            pass
+    monkeypatch.setenv("RANKER_TOKEN", TOKEN)
+    with TestClient(create_app(MemoryStore(), KEYS)) as client:
+        assert client.app.state.ranker.token == TOKEN
+
+
 @pytest.fixture
 def service():
-    with TestClient(create_ranker_app(Pipeline(WordEmbedder()), token="secret")) as client:
+    with TestClient(create_ranker_app(Pipeline(WordEmbedder()), token=TOKEN)) as client:
         yield client
 
 
@@ -118,7 +134,7 @@ def upload(client):
 
 
 def test_the_engine_ranks_the_sections_of_one_document_through_the_service(service):
-    with engine(HttpRanker("http://testserver", "secret", client=service)) as client:
+    with engine(HttpRanker("http://testserver", TOKEN, client=service)) as client:
         document = upload(client)
         address = f"/v1/namespaces/demo/documents/{document}/query"
         result = client.post(address, json={"query": "when do access tokens expire", "k": 2})

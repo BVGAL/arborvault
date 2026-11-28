@@ -3,7 +3,8 @@
 The engine sends the sections of one document version once (``PUT /v1/indexes/{key}``)
 and then asks questions about it (``POST /v1/indexes/{key}/rank``). An index is derived
 data: it can be dropped at any time and the engine sends the sections again. The
-service holds document text in memory, so it belongs on an internal network.
+service holds document text in memory, so it belongs on an internal network and does
+not start without the secret it shares with the engine (``RANKER_TOKEN``).
 """
 
 import hmac
@@ -15,6 +16,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+
+from .ranker_client import shared_token
 
 KEY = re.compile(r"[a-f0-9]{64}")
 
@@ -40,6 +43,7 @@ class RankBody(BaseModel):
 def create_ranker_app(pipeline=None, token=None, capacity=None):
     @asynccontextmanager
     async def lifespan(app):
+        shared_token(secret)  # before any model is loaded
         if app.state.pipeline is None:
             from .ranker_models import default_pipeline
 
@@ -54,7 +58,7 @@ def create_ranker_app(pipeline=None, token=None, capacity=None):
 
     def check(key, authorization):
         supplied = authorization.removeprefix("Bearer ")
-        if secret and not hmac.compare_digest(supplied.encode(), secret.encode()):
+        if not hmac.compare_digest(supplied.encode(), secret.encode()):
             raise HTTPException(401, "Invalid ranker credential")
         if not KEY.fullmatch(key):
             raise HTTPException(422, "Invalid index key")
